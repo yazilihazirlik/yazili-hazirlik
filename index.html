@@ -1,2218 +1,505 @@
-
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#168eea">
-<meta name="description" content="Ortaokul öğrencileri için online anlayarak hızlı okuma, odaklanma ve paragraf eğitimi.">
-<title>Yazılı Hazırlık | Anlayarak Hızlı Okuma</title>
-
 <style>
-:root{
-  --blue:#168eea;
-  --deep:#174c9c;
-  --purple:#7844c9;
-  --ink:#14213d;
-  --muted:#53647b;
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--ink);
-  background:#fff;
-  line-height:1.65;
-}
-
-a{text-decoration:none;color:inherit}
-img{max-width:100%}
-
-.container{
-  width:min(1140px,calc(100% - 40px));
-  margin:auto;
-}
-
-section{padding:90px 0}
-h1,h2,h3,p{margin-top:0}
-
-h1,h2,h3{
-  line-height:1.15;
-  letter-spacing:-.035em;
-}
-
-h1{
-  font-size:clamp(43px,6.4vw,84px);
-  font-weight:900;
-}
-
-h2{
-  font-size:clamp(31px,4.2vw,54px);
-  font-weight:900;
-}
-
-h3{font-size:25px}
-p{font-size:17px}
-
-.center{text-align:center}
-.muted{color:var(--muted)}
-
-.eyebrow{
-  font-size:13px;
-  font-weight:900;
-  letter-spacing:.13em;
-  text-transform:uppercase;
-  color:var(--deep);
-  margin-bottom:17px;
-}
-
-.section-intro{
-  max-width:900px;
-  margin-bottom:40px;
-}
-
-/* MAVİ VE MOR GEÇİŞLİ BAŞLIKLAR */
-
-.gradient-text{
-  display:inline;
-  color:#146cdb;
-  background:linear-gradient(
-    105deg,
-    #0756b9 0%,
-    #087edc 35%,
-    #2666d8 65%,
-    #7040c7 100%
-  );
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-  box-decoration-break:clone;
-  -webkit-box-decoration-break:clone;
-}
-
-.gradient-heading{
-  color:#1269cc;
-  background:linear-gradient(
-    100deg,
-    #0755b7 0%,
-    #0a89e4 35%,
-    #345bd4 70%,
-    #7841ca 100%
-  );
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-
-/* SAYFA KAYDIRILDIKÇA GÖRÜNME */
-
-.reveal{
-  opacity:0;
-  transform:translateY(35px);
-  transition:
-    opacity .75s ease,
-    transform .75s ease;
-}
-
-.reveal.visible{
-  opacity:1;
-  transform:translateY(0);
-}
-
-/* SOLDAN SAĞA AKAN RENKLİ VURGULAR */
-
-.highlight{
-  display:inline;
-  font-weight:900;
-  color:#113f78;
-  padding:.08em .13em;
-  border-radius:6px;
-  background-image:linear-gradient(
-    90deg,
-    #b9eaff 0%,
-    #82ccff 55%,
-    #b4d8ff 100%
-  );
-  background-repeat:no-repeat;
-  background-position:left center;
-  background-size:0% 100%;
-  box-decoration-break:clone;
-  -webkit-box-decoration-break:clone;
-}
-
-.highlight.yellow{
-  color:#674500;
-  background-image:linear-gradient(
-    90deg,
-    #fff1b1 0%,
-    #ffdc7b 55%,
-    #ffe9a1 100%
-  );
-}
-
-.highlight.purple{
-  color:#51318d;
-  background-image:linear-gradient(
-    90deg,
-    #eadbff 0%,
-    #cfb8ff 55%,
-    #e4d5ff 100%
-  );
-}
-
-.highlight.purple-strong{
-  color:#4f2489;
-  background-image:linear-gradient(
-    90deg,
-    #e7d2ff 0%,
-    #bd96ff 50%,
-    #d5b5ff 100%
-  );
-}
-
-.reveal.visible .highlight{
-  animation:highlightSweep 1.25s cubic-bezier(.2,.65,.2,1) .25s forwards;
-}
-
-@keyframes highlightSweep{
-  from{background-size:0% 100%}
-  to{background-size:100% 100%}
-}
-
-/* MENÜ */
-
-header{
-  position:sticky;
-  top:0;
-  z-index:50;
-  background:rgba(255,255,255,.95);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid #e2ebf8;
-}
-
-.nav{
-  min-height:78px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:18px;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  font-size:19px;
-  font-weight:900;
-  color:var(--deep);
-  white-space:nowrap;
-}
-
-.brand img{
-  width:49px;
-  height:49px;
-  border-radius:50%;
-  object-fit:cover;
-}
-
-nav{
-  display:flex;
-  align-items:center;
-  gap:22px;
-  font-size:14px;
-  font-weight:800;
-}
-
-nav a:hover{color:var(--blue)}
-
-/* BUTONLAR */
-
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  padding:15px 24px;
-  border-radius:100px;
-  border:0;
-  font-size:15px;
-  font-weight:900;
-  color:#fff;
-  background:linear-gradient(110deg,#23b1f4,#1178df);
-  box-shadow:0 10px 25px rgba(24,142,234,.2);
-  transition:transform .2s,box-shadow .2s;
-}
-
-.btn:hover{
-  transform:translateY(-3px);
-  box-shadow:0 15px 30px rgba(24,142,234,.3);
-}
-
-.btn-whatsapp{
-  background:#25D366;
-  color:#fff;
-  box-shadow:0 10px 24px rgba(37,211,102,.24);
-}
-
-.btn-whatsapp:hover{
-  background:#1ebe5a;
-  box-shadow:0 14px 28px rgba(37,211,102,.32);
-}
-
-.whatsapp-icon{
-  display:block;
-  width:20px;
-  height:20px;
-  flex:none;
-  fill:currentColor;
-}
-
-/* GİRİŞ */
-
-.hero{
-  background:
-    radial-gradient(circle at 83% 12%,#bfeaff 0,transparent 39%),
-    linear-gradient(135deg,#fff 8%,#eef9ff 70%,#e9f1ff);
-  padding:92px 0 70px;
-  overflow:hidden;
-}
-
-.hero-grid{
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:55px;
-  align-items:center;
-}
-
-.hero h1{margin-bottom:26px}
-.hero h1>span{display:block}
-
-.hero .lead{
-  font-size:23px;
-  max-width:680px;
-  color:#40536d;
-  line-height:1.75;
-}
-
-.hero .lead strong{
-  color:var(--ink);
-  font-weight:900;
-}
-
-/* EĞİTMEN KARTI */
-
-.teacher-area{width:100%}
-
-.teacher-label{
-  display:inline-flex;
-  align-items:center;
-  padding:9px 20px;
-  margin-bottom:13px;
-  border-radius:100px;
-  background:linear-gradient(
-    110deg,
-    #fff4c5,
-    #ffe49a 55%,
-    #f4ddff
-  );
-  border:2px solid #e8c96e;
-  color:#6d4a13;
-  font-size:13px;
-  font-weight:900;
-  letter-spacing:.04em;
-  box-shadow:0 7px 20px rgba(180,139,53,.12);
-}
-
-.teacher{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  padding:20px;
-  background:linear-gradient(
-    130deg,
-    #fff4c5,
-    #ffe9a2 55%,
-    #f3ddff
-  );
-  border:2px solid #efd48a;
-  border-radius:28px;
-  box-shadow:0 25px 60px rgba(120,104,80,.13);
-}
-
-.teacher-photo{
-  width:145px;
-  height:195px;
-  flex:none;
-  overflow:hidden;
-  border-radius:18px;
-  background:#ead9bb;
-}
-
-.teacher-photo img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.teacher h3{
-  font-size:24px;
-  margin-bottom:9px;
-}
-
-.teacher p{
-  font-size:14px;
-  font-weight:700;
-  margin-bottom:16px;
-}
+/* YENİ TASARIM DÜZENLEMELERİ */
 
 .teacher .btn{
-  font-size:13px;
-  padding:12px 15px;
+  font-size:15px;
 }
 
-/* PROGRAMI İNCELE OKU */
-
 .explore-wrap{
-  text-align:center;
-  margin-top:45px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
 }
 
 .explore-link{
-  display:inline-flex;
-  flex-direction:column;
-  align-items:center;
-  gap:8px;
-  color:var(--deep);
-  font-size:17px;
-  font-weight:900;
+  color:var(--ink);
 }
 
 .explore-arrow{
-  display:block;
-  font-size:35px;
-  line-height:1;
-  color:#168eea;
-  animation:arrowDown 1.7s ease-in-out infinite;
+  width:18px;
+  height:11px;
+  background:var(--ink);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  animation:none;
+  font-size:0;
+  margin-top:3px;
 }
 
-@keyframes arrowDown{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(9px)}
-}
+/* SON 8 KİŞİ KUTUCUĞU */
 
-/* BÖLÜM ARKA PLANLARI */
-
-.section-blue{
-  background:linear-gradient(
-    135deg,
-    #f2faff,
-    #e9f3ff 60%,
-    #f4efff
-  );
-}
-
-.section-soft{
-  background:linear-gradient(
-    135deg,
-    #fbfcff,
-    #f4f8ff,
-    #fffdf5
-  );
-}
-
-/* AHO NEDİR */
-
-.aho-content{
-  max-width:950px;
-}
-
-.aho-content p{
-  font-size:clamp(18px,2vw,22px);
-  line-height:1.85;
-  margin-bottom:26px;
-}
-
-.aho-content p:last-child{
-  margin-bottom:0;
-}
-
-/* VELİLER NEDEN BU EĞİTİMİ TERCİH EDİYOR */
-
-.parent-groups{
-  display:grid;
-  gap:32px;
-}
-
-.parent-group{
-  padding:32px;
-  border:2px solid #8cc8f5;
-  border-radius:28px;
-  background:linear-gradient(135deg,#fff,#e5f4ff);
-  box-shadow:0 13px 30px rgba(30,91,155,.08);
-  transition:transform .25s,box-shadow .25s;
-}
-
-.parent-group:nth-child(2){
-  background:linear-gradient(135deg,#fff,#f0e6ff);
-  border-color:#c5a6f0;
-}
-
-.parent-group:nth-child(3){
-  background:linear-gradient(135deg,#fffefa,#fff1c8);
-  border-color:#efce72;
-}
-
-.parent-group:hover{
-  transform:translateY(-4px);
-  box-shadow:0 18px 38px rgba(45,96,164,.13);
-}
-
-.parent-group h3{
-  font-size:clamp(23px,3vw,32px);
-  line-height:1.4;
-  margin-bottom:30px;
-}
-
-.comparison{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);
-  gap:20px;
-  align-items:center;
-}
-
-.message-column{
-  min-width:0;
-}
-
-.message-label{
-  display:inline-block;
-  margin-bottom:12px;
-  padding:7px 17px;
-  border-radius:100px;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:.1em;
-  color:var(--deep);
-  background:#e0efff;
-  border:1px solid #a6cafa;
-}
-
-.message-label.after{
-  color:#6942ac;
-  background:#eee3ff;
-  border-color:#c5a6f0;
-}
-
-.message-frame{
-  min-height:190px;
-  padding:24px;
-  display:flex;
-  flex-direction:column;
+.seat-badge{
+  display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:12px;
-  text-align:center;
-  border:2px dashed #9cb8da;
-  border-radius:20px;
-  background:rgba(255,255,255,.8);
-  color:#64758c;
-}
-
-.message-frame strong{
+  padding:12px 22px;
+  border:1.5px solid #b7c5d8;
+  border-radius:100px;
+  background:linear-gradient(135deg,#fff,#f2f6fc);
+  color:var(--ink);
   font-size:15px;
-  color:#53647b;
-}
-
-.message-frame span{
-  font-size:14px;
-}
-
-.message-frame img{
-  display:block;
-  width:100%;
-  height:auto;
-  border-radius:14px;
-}
-
-.comparison-arrow{
-  text-align:center;
-  font-size:43px;
-  line-height:1;
   font-weight:900;
-  color:#168eea;
-  background:linear-gradient(90deg,#168eea,#7844c9,#168eea);
-  background-size:200% 100%;
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-  animation:arrowFlow 2s linear infinite;
+  white-space:nowrap;
+  box-shadow:0 4px 14px rgba(20,33,61,.06);
 }
 
-@keyframes arrowFlow{
-  0%{
-    background-position:0% 50%;
-    transform:translateX(0);
-  }
-  50%{
-    transform:translateX(5px);
-  }
-  100%{
-    background-position:200% 50%;
-    transform:translateX(0);
-  }
-}
-
-.arrow-mobile{display:none}
-
-/* SÜRECİMİZ NASIL İLERLİYOR */
-
-.steps{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:20px;
-}
-
-.step{
-  padding:30px;
-  border:2px solid #8cc8f5;
-  border-radius:26px;
-  box-shadow:0 13px 30px rgba(30,91,155,.08);
-  transition:transform .25s,box-shadow .25s;
-}
-
-.step:hover{
-  transform:translateY(-4px);
-  box-shadow:0 18px 38px rgba(45,96,164,.13);
-}
-
-.step:nth-child(4n+1){
-  background:linear-gradient(135deg,#fff,#e2f3ff);
-  border-color:#7ec3f5;
-}
-
-.step:nth-child(4n+2){
-  background:linear-gradient(135deg,#fff,#eee3ff);
-  border-color:#c5a4f0;
-}
-
-.step:nth-child(4n+3){
-  background:linear-gradient(135deg,#fff,#fff0c5);
-  border-color:#eacf79;
-}
-
-.step:nth-child(4n){
-  background:linear-gradient(
-    135deg,
-    #fff,
-    #e6f2ff 65%,
-    #eee5ff
+.seat-dot{
+  display:block;
+  position:relative;
+  width:11px;
+  height:11px;
+  flex:none;
+  border-radius:50%;
+  background:radial-gradient(
+    circle at 35% 30%,
+    #ffb4b4,
+    #ff4141 45%,
+    #dc1010 100%
   );
-  border-color:#91b8f3;
+  box-shadow:
+    0 0 0 4px rgba(255,55,55,.15),
+    0 0 0 7px rgba(255,55,55,.07),
+    0 0 12px rgba(255,35,35,.5);
 }
 
-.step-label{
+/* SARI GEÇİŞLİ ANİMASYONLU ALT ÇİZGİ */
+
+.yellow-underline{
+  display:inline;
+  padding-bottom:4px;
+  background-image:linear-gradient(
+    90deg,#fff0a3,#f4c34b,#ffe68c
+  );
+  background-repeat:no-repeat;
+  background-position:left bottom;
+  background-size:0% 4px;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+
+.reveal.visible .yellow-underline{
+  animation:underlineSweep 1.6s ease .35s forwards;
+}
+
+@keyframes underlineSweep{
+  from{background-size:0% 4px}
+  to{background-size:100% 4px}
+}
+
+/* EK YEŞİL GEÇİŞLİ VURGU */
+
+.highlight.green{
+  color:#175b49;
+  background-image:linear-gradient(
+    90deg,#d9f7e9,#a6e6cb,#d1f5e4
+  );
+}
+
+/* YENİ FİYAT GÖSTERİMİ */
+
+.future-price{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  margin-left:8px;
+}
+
+.future-price .date-label{
   font-size:13px;
-  letter-spacing:.14em;
   font-weight:900;
-  color:var(--deep);
-  margin-bottom:8px;
+  white-space:nowrap;
 }
 
-.step-number{
-  font-size:76px;
-  line-height:1;
+.future-price .new-amount{
+  font-size:24px;
   font-weight:900;
-  color:#2396e6;
-  margin-bottom:20px;
+  color:var(--ink);
 }
 
-.step:nth-child(4n+2) .step-number{color:#9361d7}
-.step:nth-child(4n+3) .step-number{color:#c49b25}
-.step:nth-child(4n) .step-number{color:#4279d9}
-
-.step h3{
-  margin-bottom:17px;
-  line-height:1.3;
-}
-
-.step p{
-  margin-bottom:18px;
-  line-height:1.8;
-}
-
-.step p:last-child{margin-bottom:0}
-
-/* SONUÇLAR */
-
-.results{
+.program-actions{
   display:grid;
-  gap:22px;
-  max-width:790px;
-  margin:35px auto 0;
+  grid-template-columns:1fr 1fr;
+  align-items:stretch;
+  gap:10px;
+  margin-top:auto;
 }
 
-.results img{
-  display:block;
+.program-actions .btn{
   width:100%;
-  height:auto;
-  border-radius:20px;
-  border:1px solid #dfe9f5;
-}
-
-.result-card{
-  padding:12px;
-  border:2px solid #a4c9f0;
-  border-radius:26px;
-  background:linear-gradient(135deg,#fff,#edf6ff);
-  box-shadow:0 14px 35px rgba(20,75,140,.09);
-}
-
-.result-card:nth-child(3n+2){
-  background:linear-gradient(135deg,#fff,#f1eaff);
-  border-color:#c9b4ed;
-}
-
-.result-card:nth-child(3n){
-  background:linear-gradient(135deg,#fff,#fff5d9);
-  border-color:#ebd59c;
-}
-
-/* PANEL GÖRSELLERİ */
-
-.panel-image{
-  display:block;
-  width:100%;
-  height:auto;
-  border-radius:23px;
-  border:2px solid #d8e7f7;
-  box-shadow:0 20px 50px rgba(24,76,145,.1);
-}
-
-.panel-wrap{
-  max-width:970px;
-  margin:35px auto 65px;
-}
-
-.panel-wrap:last-child{
-  margin-bottom:0;
-}
-
-.panel-caption{
-  font-size:clamp(24px,3vw,37px);
-  font-weight:900;
-  line-height:1.65;
-  margin:30px 0;
-}
-
-/* PROGRAM ÖNCESİ TANITIM */
-
-.program-promo{
-  padding:70px 0 30px;
-  background:linear-gradient(
-    135deg,
-    #e7f5ff,
-    #f1eaff 55%,
-    #fff4d4
-  );
-}
-
-.promo-box{
-  max-width:1000px;
-  margin:auto;
-  padding:40px 34px;
-  border:2px solid #b6cafa;
-  border-radius:30px;
-  background:rgba(255,255,255,.76);
-  box-shadow:0 18px 40px rgba(35,92,155,.09);
-  text-align:center;
-}
-
-.promo-box h2{
-  font-size:clamp(30px,4vw,48px);
-  margin-bottom:23px;
-}
-
-.promo-box p{
-  font-size:clamp(18px,2.2vw,23px);
-  font-weight:650;
-  line-height:1.9;
+  height:100%;
+  padding:14px 10px;
   margin:0;
 }
 
-.promo-title-line{
-  display:block;
-}
-
-/* EĞİTİM PROGRAMLARI */
-
-.programs-section{padding-top:60px}
-
-.program-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:24px;
-  align-items:stretch;
-}
-
-.program{
-  display:flex;
-  flex-direction:column;
-  padding:28px;
-  border:2px solid #30a8f6;
-  border-radius:26px;
-  box-shadow:0 15px 40px rgba(25,142,226,.08);
-  transition:transform .25s,box-shadow .25s;
-}
-
-.program:hover{
-  transform:translateY(-4px);
-  box-shadow:0 18px 38px rgba(45,96,164,.13);
-}
-
-.program.group-program{
-  background:linear-gradient(145deg,#fff,#f1eaff);
-  border-color:#b69be8;
-}
-
-.program.private-program{
-  background:linear-gradient(145deg,#fff,#fff4d8);
-  border-color:#e5c77a;
-}
-
-.program-label{
-  font-size:12px;
-  letter-spacing:.12em;
-  color:var(--deep);
-  font-weight:900;
-  margin-bottom:14px;
-}
-
-.program h3{
-  font-size:27px;
-  margin-bottom:13px;
-}
-
-.price{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-  font-size:39px;
-  font-weight:900;
-  color:#147fd5;
-  line-height:1.2;
-  margin:13px 0 20px;
-}
-
-.old-price{
-  font-size:21px;
-  font-weight:800;
-  color:#8b909f;
-  text-decoration:line-through;
-  text-decoration-thickness:2px;
-  white-space:nowrap;
-}
-
-.program p{
-  font-size:15px;
-  line-height:1.7;
-}
-
-.program .details{
-  color:#7542bd;
-  font-weight:900;
-}
-
-.purple-detail{
-  color:#7542bd;
-  font-weight:850;
-}
-
-.payment{
-  margin-top:22px;
-}
-
-.payment strong{
-  font-weight:900;
-}
-
-.program-content{flex:1}
-
-.program .btn{
-  margin-top:auto;
+.program-actions .seat-badge{
   width:100%;
+  padding:12px 10px;
 }
 
-/* KAPANIŞ */
-
-.final{
-  background:linear-gradient(
-    145deg,
-    #e4f6ff,
-    #f1f3ff 50%,
-    #fff3cf
-  );
-  text-align:center;
-}
-
-.final h2{
-  max-width:1000px;
-  margin:0 auto 35px;
-}
-
-.final p{
-  max-width:700px;
-  margin:0 auto 26px;
-}
-
-.final-highlight-line{
-  display:block;
-  width:fit-content;
-  max-width:100%;
-  margin:7px auto 0;
-  padding:.04em .16em;
-  border-radius:7px;
-  color:#153a7c;
-  background:linear-gradient(90deg,#ffe6a0,#ffd36d);
-  font-weight:900;
-}
-
-.final-highlight-line.first-line{
-  white-space:nowrap;
-}
-
-.final-actions{
-  display:flex;
-  justify-content:center;
-  gap:14px;
-  flex-wrap:wrap;
-}
-
-/* ALT BİLGİ */
-
-footer{
-  background:#112847;
-  color:#eaf5ff;
-  padding:45px 0;
-}
-
-.footer-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
-}
-
-.footer-brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-weight:900;
-  font-size:21px;
-}
-
-.footer-brand img{
-  width:70px;
-  height:70px;
-  object-fit:cover;
-  border-radius:50%;
-}
-
-footer a{color:#a9ddff}
-
-/* SABİT WHATSAPP */
-
-.floating-wa{
-  position:fixed;
-  right:18px;
-  bottom:18px;
-  z-index:55;
-  width:60px;
-  height:60px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  background:#25D366;
-  color:#fff;
-  box-shadow:0 10px 30px rgba(20,143,69,.35);
-  transition:transform .2s,background .2s;
-}
-
-.floating-wa:hover{
-  transform:scale(1.08);
-  background:#1ebe5a;
-}
-
-.floating-wa svg{
-  width:34px;
-  height:34px;
-  display:block;
-  fill:#fff;
-}
-
-/* TABLET */
-
-@media(max-width:1000px){
-  nav{gap:13px;font-size:12px}
-  .program-grid{grid-template-columns:1fr}
-  .hero-grid{grid-template-columns:1fr}
-  .teacher-area{max-width:540px}
-}
-
-/* TELEFON */
+/* TELEFON UYUMLULUĞU */
 
 @media(max-width:700px){
 
-  html{scroll-padding-top:80px}
-
-  .container{
-    width:min(calc(100% - 30px),1140px);
-  }
-
-  section{padding:65px 0}
-  .nav{min-height:67px}
-  .brand{font-size:15px}
-
-  .brand img{
-    width:40px;
-    height:40px;
-  }
-
-  nav a:not(.btn){display:none}
-
-  nav .btn{
-    font-size:11px;
-    padding:11px 13px;
-  }
-
-  .hero{padding:65px 0 50px}
-  .hero-grid{gap:30px}
-  h1{font-size:clamp(40px,10vw,62px)}
-  .hero .lead{font-size:20px}
-
-  .teacher{
-    gap:12px;
-    padding:12px;
-    border-radius:20px;
-  }
-
-  .teacher-photo{
-    width:105px;
-    height:155px;
-    border-radius:13px;
-  }
-
-  .teacher h3{font-size:20px}
-  .teacher p{font-size:12px}
-
   .teacher .btn{
-    font-size:11px;
+    font-size:13px;
     padding:10px 11px;
   }
 
-  .explore-wrap{
-    margin-top:35px;
+  .seat-badge{
+    font-size:14px;
   }
 
-  .aho-content p{
-    font-size:18px;
+  .future-price{
+    margin-left:3px;
   }
 
-  .parent-group{
-    padding:22px;
-    border-radius:23px;
+  .future-price .date-label{
+    font-size:12px;
   }
 
-  .comparison{
-    grid-template-columns:1fr;
-    gap:14px;
+  .future-price .new-amount{
+    font-size:22px;
   }
 
-  .message-frame{
-    min-height:160px;
-    padding:20px;
+  .program-actions .btn{
+    font-size:13px;
   }
 
-  .arrow-desktop{display:none}
-  .arrow-mobile{display:inline}
-
-  .comparison-arrow{
-    animation:arrowDown 1.7s ease-in-out infinite;
-    font-size:37px;
-  }
-
-  .steps{grid-template-columns:1fr}
-  .step{padding:23px}
-  .step-number{font-size:65px}
-
-  .promo-box{
-    padding:30px 20px;
-  }
-
-  .promo-box h2{
-    font-size:clamp(25px,6.5vw,36px);
-    line-height:1.25;
-  }
-
-  .program{padding:24px}
-
-  .price{
-    font-size:36px;
-    gap:10px;
-  }
-
-  .old-price{
-    font-size:19px;
-  }
-
-  .floating-wa{
-    width:56px;
-    height:56px;
-    right:14px;
-    bottom:14px;
-  }
-
-  .floating-wa svg{
-    width:32px;
-    height:32px;
-  }
-
-  .final-highlight-line.first-line{
-    font-size:.85em;
+  .program-actions .seat-badge{
+    font-size:13px;
   }
 }
 
-/* HAREKET AZALTMA TERCİHİ */
-
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    scroll-behavior:auto!important;
-    transition:none!important;
-    animation:none!important;
-  }
-
-  .reveal{
-    opacity:1;
-    transform:none;
-  }
-
-  .highlight{
-    background-size:100% 100%;
+  .yellow-underline{
+    background-size:100% 4px;
   }
 }
 </style>
 
-<noscript>
-  <style>
-    .reveal{opacity:1;transform:none}
-    .highlight{background-size:100% 100%}
-  </style>
-</noscript>
-
-</head>
-
-<body>
-
-<!-- WHATSAPP LOGOSU -->
-
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  style="position:absolute;width:0;height:0;overflow:hidden"
-  aria-hidden="true"
->
-  <symbol id="whatsapp-logo" viewBox="0 0 32 32">
-    <path d="M16 .8A15.1 15.1 0 0 0 2.9 23.5L.8 31.2l7.9-2.1A15.2 15.2 0 1 0 16 .8Zm0 27.6a12.2 12.2 0 0 1-6.2-1.7l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.3 12.3 0 1 1 16 28.4Zm6.8-9.2c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.4 1.4-.2.2-.4.3-.8.1a10 10 0 0 1-3-1.9 11.3 11.3 0 0 1-2.1-2.7c-.2-.4 0-.6.2-.8l.6-.7.4-.6c.1-.2.2-.4.1-.6l-1.2-2.9c-.3-.7-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.2 2.5 3.9 6.1 5.4.9.4 1.6.6 2.2.7.9.3 1.8.2 2.5.2.8-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.6-.5Z"/>
-  </symbol>
-</svg>
-
-<header>
-  <div class="container nav">
-
-    <a class="brand" href="#ust">
-      <img src="IMG_1617.jpg" alt="Yazılı Hazırlık logosu">
-      <span>Yazılı Hazırlık</span>
-    </a>
-
-    <nav aria-label="Ana menü">
-      <a href="#kazanimlar">Kazanımlar</a>
-      <a href="#surec">Nasıl İlerliyoruz?</a>
-      <a href="#sonuclar">Sonuçlar</a>
-      <a class="btn" href="#programlar">Programları İncele</a>
-    </nav>
-
-  </div>
-</header>
-
-<main>
-
-<!-- GİRİŞ -->
-
-<section class="hero" id="ust">
-  <div class="container">
-
-    <div class="hero-grid">
-
-      <div>
-
-        <h1 class="reveal">
-          <span>Hızlı okusun.</span>
-          <span>Doğru anlasın.</span>
-          <span>
-            <span class="highlight">Netleri artsın.</span>
-          </span>
-        </h1>
-
-        <p class="lead reveal">
-          Daha az okuma hatası, daha az dikkat dağınıklığı,
-          daha az zorlanma.
-          <strong>
-            Daha iyi anlama, daha doğru yorumlama ve
-            daha verimli bir öğrenme süreci.
-          </strong>
-        </p>
-
-      </div>
-
-      <div class="teacher-area reveal">
-
-        <div class="teacher-label">
-          Eğitmeniniz
-        </div>
-
-        <div class="teacher">
-
-          <div class="teacher-photo">
-            <img src="IMG_1287.jpg" alt="Halime Kurt">
-          </div>
-
-          <div>
-
-            <h3>Halime Kurt</h3>
-
-            <p>
-              Anlayarak Hızlı Okuma Eğitmeni<br>
-              Eğitim Danışmanı<br>
-              Matematik Öğretmeni
-            </p>
-
-            <a
-              class="btn btn-whatsapp"
-              target="_blank"
-              rel="noopener"
-              href="https://wa.me/905529448155?text=Merhaba%2C%20h%C4%B1zl%C4%B1%20okuma%20e%C4%9Fitimine%20kay%C4%B1t%20olmak%20istiyorum."
-            >
-              <svg class="whatsapp-icon" aria-hidden="true">
-                <use href="#whatsapp-logo"></use>
-              </svg>
-              Kayıt İçin Yaz
-            </a>
-
-          </div>
-
-        </div>
-
-        <div class="explore-wrap">
-
-          <a class="explore-link" href="#aho">
-            Programı İncele
-            <span class="explore-arrow" aria-hidden="true">↓</span>
-          </a>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- AHO NEDİR -->
-
-<section id="aho">
-  <div class="container">
-
-    <div class="section-intro reveal">
-
-      <h2 class="gradient-heading">
-        AHO Nedir?
-      </h2>
-
-    </div>
-
-    <div class="aho-content">
-
-      <p class="reveal">
-        <strong>Anlayarak hızlı okuma;</strong>
-        okuduğunu daha iyi anlamak, uzun ve yeni nesil soruları
-        daha rahat çözmek, sınavlarda potansiyelini ortaya koymak
-        isteyen
-        <span class="highlight">
-          ortaokul öğrencilerine yönelik
-        </span>
-        hazırlanmış bir eğitim programıdır.
-      </p>
-
-      <p class="reveal">
-        Çoğu öğrenci okumayı ilkokulda öğrendiği gibi sürdürür:
-        kelimeleri teker teker okuyarak, içinden seslendirerek,
-        satır başına dönüp tekrar okuyarak.
-        Bu alışkanlıklar
-        <span class="highlight yellow">
-          hem hızı hem odağı düşürür
-        </span>
-        ve öğrenim-sınav süreçlerini zorlaştırır.
-      </p>
-
-      <p class="reveal">
-        Birlikte geçireceğimiz canlı derslerimiz boyunca
-        <span class="highlight purple">
-          doğru okuma teknikleri, göz ve odaklanma egzersizleri
-        </span>
-        ve soru çözüm çalışmalarıyla çocuğunuzun okuma ve
-        anlama becerisini geliştirmesini, öğrenim hayatını
-        <span class="highlight">
-          daha verimli geçirmesini
-        </span>
-        sağlayacağız.
-      </p>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- VELİLER NEDEN BU EĞİTİMİ TERCİH EDİYOR -->
-
-<section id="kazanimlar" class="section-blue">
-  <div class="container">
-
-    <div class="section-intro reveal">
-
-      <h2 class="gradient-heading">
-        Veliler Neden Bu Eğitimi Tercih Ediyor?
-      </h2>
-
-      <p>
-        Çocuğunuzda beklediğiniz değişimler;
-      </p>
-
-    </div>
-
-    <div class="parent-groups">
-
-      <!-- BİRİNCİ VELİ MESAJI ÇİFTİ -->
-
-      <article class="parent-group reveal">
-
-        <h3>
-          Okuduğunu
-          <span class="highlight">
-            daha iyi ve hızlı anlasın,
-          </span>
-          soruları daha rahat çözsün.
-        </h3>
-
-        <div class="comparison">
-
-          <div class="message-column">
-
-            <div class="message-label">
-              BAŞLANGIÇ
-            </div>
-
-            <!-- BİRİNCİ BAŞLANGIÇ FOTOĞRAFI BURAYA -->
-
-            <div class="message-frame">
-              <strong>Veli mesajı görseli</strong>
-              <span>Uzun paragraflarda…</span>
-            </div>
-
-          </div>
-
-          <div class="comparison-arrow" aria-hidden="true">
-            <span class="arrow-desktop">→</span>
-            <span class="arrow-mobile">↓</span>
-          </div>
-
-          <div class="message-column">
-
-            <div class="message-label after">
-              SONUÇ
-            </div>
-
-            <!-- BİRİNCİ SONUÇ FOTOĞRAFI BURAYA -->
-
-            <div class="message-frame">
-              <strong>Sonuç mesajı görseli</strong>
-              <span>Mesela 10 dk'da çözüyordum…</span>
-            </div>
-
-          </div>
-
-        </div>
-
-      </article>
-
-      <!-- İKİNCİ VELİ MESAJI ÇİFTİ -->
-
-      <article class="parent-group reveal">
-
-        <h3>
-          Sınavlardan istediği sonuçları alsın,
-          <span class="highlight purple">
-            deneme sınavı netleri artsın.
-          </span>
-        </h3>
-
-        <div class="comparison">
-
-          <div class="message-column">
-
-            <div class="message-label">
-              BAŞLANGIÇ
-            </div>
-
-            <!-- İKİNCİ BAŞLANGIÇ FOTOĞRAFI BURAYA -->
-
-            <div class="message-frame">
-              <strong>Veli mesajı görseli</strong>
-              <span>Bağlam temelli soruları…</span>
-            </div>
-
-          </div>
-
-          <div class="comparison-arrow" aria-hidden="true">
-            <span class="arrow-desktop">→</span>
-            <span class="arrow-mobile">↓</span>
-          </div>
-
-          <div class="message-column">
-
-            <div class="message-label after">
-              SONUÇ
-            </div>
-
-            <!-- İKİNCİ SONUÇ FOTOĞRAFI BURAYA -->
-
-            <div class="message-frame">
-              <strong>Sonuç mesajı görseli</strong>
-              <span>Denemelerde sorulardan çekinmiyor…</span>
-            </div>
-
-          </div>
-
-        </div>
-
-      </article>
-
-      <!-- ÜÇÜNCÜ VELİ MESAJI ÇİFTİ -->
-
-      <article class="parent-group reveal">
-
-        <h3>
-          <span class="highlight yellow">
-            Odaklanma becerisi gelişsin,
-          </span>
-          sonraki yıllar için algı kapasitesi artsın.
-        </h3>
-
-        <div class="comparison">
-
-          <div class="message-column">
-
-            <div class="message-label">
-              BAŞLANGIÇ
-            </div>
-
-            <!-- ÜÇÜNCÜ BAŞLANGIÇ FOTOĞRAFI BURAYA -->
-
-            <div class="message-frame">
-              <strong>Veli mesajı görseli</strong>
-              <span>Sonraki yıllarda da okuduğunu iyi anlasın…</span>
-            </div>
-
-          </div>
-
-          <div class="comparison-arrow" aria-hidden="true">
-            <span class="arrow-desktop">→</span>
-            <span class="arrow-mobile">↓</span>
-          </div>
-
-          <div class="message-column">
-
-            <div class="message-label after">
-              SONUÇ
-            </div>
-
-            <!-- ÜÇÜNCÜ SONUÇ FOTOĞRAFI BURAYA -->
-
-            <div class="message-frame">
-              <strong>Sonuç mesajı görseli</strong>
-              <span>Diğer derslere de çok…</span>
-            </div>
-
-          </div>
-
-        </div>
-
-      </article>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- SÜRECİMİZ NASIL İLERLİYOR -->
-
-<section id="surec" class="section-blue">
-  <div class="container">
-
-    <div class="section-intro reveal">
-
-      <h2 class="gradient-heading">
-        Sürecimiz Nasıl İlerliyor?
-      </h2>
-
-    </div>
-
-    <div class="steps">
-
-      <!-- ADIM 1 -->
-
-      <div class="step reveal">
-
-        <div class="step-label">ADIM</div>
-        <div class="step-number">01</div>
-
-        <h3>
-          Tanışma ve ihtiyaçların belirlenmesi
-        </h3>
-
-        <p>
-          Eğitim hakkında bilgi almak için bana ulaştığınızda
-          size web sitemizi iletiyorum. Eğitim sürecimiz
-          hakkında bilgi sahibi oluyorsunuz.
-          Çocuğunuzda
-          <span class="highlight">
-            geliştirmek istediğiniz yönleri,
-          </span>
-          varsa üzerinde durmak istediğiniz konuları not alıyorum.
-        </p>
-
-      </div>
-
-      <!-- ADIM 2 -->
-
-      <div class="step reveal">
-
-        <div class="step-label">ADIM</div>
-        <div class="step-number">02</div>
-
-        <h3>
-          Eğitim programının seçilmesi
-        </h3>
-
-        <p>
-          Eğitimin size uygun olduğunu düşünürseniz
-          <span class="highlight purple">
-            birebir ve grup eğitim seçeneklerimizi,
-          </span>
-          ders gün ve saatlerini, ödeme yöntemlerini inceleyerek
-          size en uygun programı belirliyorsunuz.
-        </p>
-
-      </div>
-
-      <!-- ADIM 3 -->
-
-      <div class="step reveal">
-
-        <div class="step-label">ADIM</div>
-        <div class="step-number">03</div>
-
-        <h3>
-          Kesin kayıt ve ön hazırlık
-        </h3>
-
-        <p>
-          Kayıt dönemi içerisinde öğrenci ve veli bilgileriyle
-          kesin kaydımızı gerçekleştiriyoruz, ardından size
-          derslerimizde kullanacağımız
-          <span class="highlight yellow">
-            SuperRead uygulama kitapçığımızı
-          </span>
-          PDF formatında iletiyorum.
-        </p>
-
-        <p>
-          WhatsApp üzerinden iletişim halinde kalıyoruz,
-          öğrencinin Zoom uygulaması üzerinden derslere
-          nasıl katılacağı ve gerekli hazırlıklar konusunda
-          sizi bilgilendiriyorum.
-        </p>
-
-      </div>
-
-      <!-- ADIM 4 -->
-
-      <div class="step reveal">
-
-        <div class="step-label">ADIM</div>
-        <div class="step-number">04</div>
-
-        <h3>
-          İlk ders ve başlangıç ölçümleri
-        </h3>
-
-        <p>
-          İlk canlı dersimizde öğrencimizin mevcut
-          <span class="highlight">
-            okuma hızını
-          </span>
-          ve
-          <span class="highlight yellow">
-            anlama oranını
-          </span>
-          belirliyorum.
-          Okumaya dair öğrenmemiz gereken ilk bilgilerle
-          devam ediyoruz, ardından kendisine özel
-          egzersiz panelini tanıtıyorum.
-        </p>
-
-      </div>
-
-      <!-- ADIM 5 -->
-
-      <div class="step reveal">
-
-        <div class="step-label">ADIM</div>
-        <div class="step-number">05</div>
-
-        <h3>
-          Canlı dersler ve düzenli egzersizler
-        </h3>
-
-        <p>
-          Zoom üzerinden gerçekleştirdiğimiz canlı derslerde
-          <span class="highlight">
-            göz egzersizleri, okuma teknikleri,
-          </span>
-          zihin haritaları, odaklanma ve kelime haznesini
-          geliştirme çalışmaları yapıyoruz.
-        </p>
-
-        <p>
-          Hem kendi egzersiz panelimiz hem de
-          <span class="highlight purple">
-            SuperRead sistemi
-          </span>
-          üzerinden düzenli egzersiz ödevleri veriyorum,
-          öğrencimizin çalışmalarını sistem üzerinden
-          takip ediyorum.
-        </p>
-
-        <p>
-          Derslerimizde okuma ve anlama becerilerimizi
-          geliştirirken öğrendiğimiz teknikleri
-          <span class="highlight yellow">
-            paragraf ve Maarif Modeli'ne uygun bağlam
-            temelli soru çözümlerinde
-          </span>
-          uyguluyoruz.
-        </p>
-
-      </div>
-
-      <!-- ADIM 6 -->
-
-      <div class="step reveal">
-
-        <div class="step-label">ADIM</div>
-        <div class="step-number">06</div>
-
-        <h3>
-          Gelişim takibi ve veli bilgilendirmesi
-        </h3>
-
-        <p>
-          Eğitim boyunca öğrencimin gelişimi hakkında
-          sizi bilgilendiriyorum.
-          <span class="highlight purple">
-            İlerleme kaydettiği becerileri,
-          </span>
-          geliştirmeye devam etmemiz gereken alanları
-          ve egzersiz sürecini sizinle paylaşıyorum.
-        </p>
-
-        <p>
-          Böylece çocuğunuzun eğitim sürecine
-          yakından eşlik edebiliyorsunuz.
-        </p>
-
-      </div>
-
-      <!-- ADIM 7 -->
-
-      <div class="step reveal">
-
-        <div class="step-label">ADIM</div>
-        <div class="step-number">07</div>
-
-        <h3>
-          Son ölçümler ve gelişim sonuçları
-        </h3>
-
-        <p>
-          Son dersimizde okuma hızı ve anlama oranı
-          ölçümlerimizi yeniden yapıyoruz.
-          Başlangıçtaki ölçümlerimizle son ölçümlerimizi
-          karşılaştırarak öğrencimizdeki gelişimi
-          <span class="highlight yellow">
-            somut verilerle değerlendiriyoruz.
-          </span>
-        </p>
-
-      </div>
-
-      <!-- ADIM 8 -->
-
-      <div class="step reveal">
-
-        <div class="step-label">ADIM</div>
-        <div class="step-number">08</div>
-
-        <h3>
-          Eğitim sonrası gelişim
-        </h3>
-
-        <p>
-          Derslerimizin tamamlanması, gelişim sürecimizin
-          sona erdiği anlamına gelmiyor.
-        </p>
-
-        <p>
-          Öğrencimiz
-          <span class="highlight purple">
-            1 yıllık SuperRead üyeliği
-          </span>
-          sayesinde egzersizlerine devam edebiliyor ve
-          eğitim boyunca öğrendiği teknikleri pekiştirebiliyor.
-        </p>
-
-        <p>
-          Çünkü hedefimiz yalnızca birkaç haftalık bir
-          gelişim değil, öğrencimizin
-          <span class="highlight">
-            tüm öğrenim hayatı boyunca kullanabileceği
-            okuma ve anlama becerileri
-          </span>
-          kazanması.
-        </p>
-
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- ÖĞRENCİ DENEYİMLERİ VE SONUÇLAR -->
-
-<section id="sonuclar" class="section-soft">
-  <div class="container">
-
-    <div class="center reveal">
-
-      <div class="eyebrow">
-        Öğrenci Deneyimleri
-      </div>
-
-      <h2 class="gradient-heading">
-        Nasıl Sonuçlar Alıyoruz?
-      </h2>
-
-    </div>
-
-    <div class="results">
-
-      <div class="result-card reveal">
-        <img
-          src="copy_57B79F44-DDEC-4CC7-A57A-3F453B5ED086.JPEG"
-          alt="Atölye sonuçları"
-          loading="lazy"
-        >
-      </div>
-
-      <div class="result-card reveal">
-        <img
-          src="IMG_1697.jpg"
-          alt="Öğrenci sonucu"
-          loading="lazy"
-        >
-      </div>
-
-      <div class="result-card reveal">
-        <img
-          src="panel-3.jpg"
-          alt="Veli yorumu"
-          loading="lazy"
-        >
-      </div>
-
-      <div class="result-card reveal">
-        <img
-          src="panel-2.jpg"
-          alt="Veli yorumu"
-          loading="lazy"
-        >
-      </div>
-
-      <div class="result-card reveal">
-        <img
-          src="panel-1.jpg"
-          alt="Veli yorumu"
-          loading="lazy"
-        >
-      </div>
-
-      <div class="result-card reveal">
-        <img
-          src="panel-4.jpg"
-          alt="Veli yorumu"
-          loading="lazy"
-        >
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- EĞİTİM PANELLERİ -->
-
-<section id="paneller">
-  <div class="container">
-
-    <div class="center reveal">
-
-      <p class="eyebrow">
-        Öğrencinin gelişimini destekleyen
-      </p>
-
-      <h2>
-        <span class="highlight">Yenilikçi</span>
-        ve
-        <span class="highlight purple">kişiye özel</span>
-        <br>
-        egzersiz paneli
-      </h2>
-
-    </div>
-
-    <div class="panel-wrap reveal">
-
-      <img
-        class="panel-image"
-        src="copy_03E0484A-0837-479D-9B86-E41F4DCBB757.JPEG"
-        alt="Halime Kurt'un hazırladığı eğitim paneli"
-        loading="lazy"
-      >
-
-    </div>
-
-    <div class="center reveal">
-
-      <p class="panel-caption">
-
-        <span class="highlight">
-          10.000+ e-kitap,
-        </span><br>
-
-        <span class="highlight yellow">
-          bağlam temelli soru çalışmaları,
-        </span><br>
-
-        <span class="highlight purple">
-          zihin haritaları,
-        </span><br>
-
-        <span class="highlight">
-          dikkat ve odaklanma çalışmaları
-        </span>
-
-      </p>
-
-    </div>
-
-    <div class="panel-wrap reveal">
-
-      <img
-        class="panel-image"
-        src="superead.jpeg"
-        alt="SuperRead eğitim paneli"
-        loading="lazy"
-      >
-
-    </div>
-
-  </div>
-</section>
-
-<!-- PROGRAM ÖNCESİ TANITIM -->
-
-<section class="program-promo">
-  <div class="container">
-
-    <div class="promo-box reveal">
-
-      <h2>
-
-        <span class="promo-title-line gradient-text">
-          Hızlı Okuma Eğitimi ve
-        </span>
-
-        <span class="promo-title-line gradient-text">
-          1 Yıllık SuperRead Üyeliği
-        </span>
-
-        <span class="promo-title-line">
-          Bir Arada
-        </span>
-
-      </h2>
-
-      <p>
-        Çocuğunuzun
-        <span class="highlight">
-          öğrenme sürecine yatırım
-        </span>
-        yaparken yılın son kayıt dönemine özel
-        <span class="highlight yellow">
-          avantajlı
-        </span>
-        fiyatlardan yararlanın.
-      </p>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- EĞİTİM PROGRAMLARI -->
-
-<section id="programlar" class="programs-section">
-  <div class="container">
-
-    <div class="section-intro reveal">
-
-      <h2 class="gradient-heading">
-        Eğitim Programlarımız
-      </h2>
-
-      <p class="muted">
-        Çocuğunuzun ihtiyacına ve öğrenme ritmine uygun
-        programı keşfedin. Tüm eğitimler online olarak
-        gerçekleştirilir.
-      </p>
-
-    </div>
-
-    <div class="program-grid">
-
-      <!-- ARALIK HIZLI OKUMA GRUBU -->
-
-      <article class="program group-program reveal">
-
-        <div class="program-content">
-
-          <div class="program-label">
-            KAPSAMLI GRUP PROGRAMI
-          </div>
-
-          <h3>Aralık Hızlı Okuma Grubu</h3>
-
-          <div class="price">
-            <span>6.000 TL</span>
-            <del class="old-price">8.500 TL</del>
-          </div>
-
-          <p class="details">
-            12 ders saati · En fazla 5 kişilik gruplar
-          </p>
-
-          <p>
-            <strong>Son Grup:</strong>
-            5 Aralık 2026 – 9 Ocak 2027
-            (Haftada 2 ders)
-            <br>
-            Cumartesi 14.00–15.30 / 17.00–18.30
-          </p>
-
-          <p>
-            1 yıllık SuperRead üyeliği,
-            interaktif egzersiz modülü,
-            paragraf teknikleri ve uygulama,
-            <strong>PDF uygulama kitapçığı,</strong>
-            değerlendirmeler,
-            WhatsApp ödev takibi ve veli bilgilendirmeleri.
-          </p>
-
-          <p class="payment">
-
-            <strong class="gradient-text">
-              ÖDEME YÖNTEMİ:
-            </strong>
-
-            3.000 TL kesin kayıt sırasında,
-            3.000 TL eğitim sonunda (sonraki ay)
-            olmak üzere 2 taksit şeklinde ödenir.
-
-          </p>
-
-        </div>
-
-        <a
-          class="btn"
-          target="_blank"
-          rel="noopener"
-          href="https://wa.me/905529448155?text=Merhaba%2C%20Aral%C4%B1k%20H%C4%B1zl%C4%B1%20Okuma%20Grubuna%20kay%C4%B1t%20olmak%20istiyorum."
-        >
-          Kayıt İçin Yaz
-        </a>
-
-      </article>
-
-      <!-- BİREBİR HIZLI OKUMA EĞİTİMİ -->
-
-      <article class="program private-program reveal">
-
-        <div class="program-content">
-
-          <div class="program-label">
-            ÖĞRENCİYE ÖZEL
-          </div>
-
-          <h3>Birebir Hızlı Okuma Eğitimi</h3>
-
-          <div class="price">
-            <span>10.000 TL</span>
-            <del class="old-price">15.500 TL</del>
-          </div>
-
-          <p class="details">
-            12 ders saati · Birebir Online Özel Ders
-          </p>
-
-          <p>
-            12 ders saati ile birebir hızlı okuma.
-          </p>
-
-          <p>
-            Birebir dersler için size uygun
-            kişiselleştirilmiş takvim.
-          </p>
-
-          <p>
-            1 yıllık SuperRead üyeliği,
-            interaktif modül,
-            okuma değerlendirmeleri,
-            <strong>PDF uygulama kitapçığı</strong>
-            ve bireysel veli bilgilendirmeleri.
-          </p>
-
-          <p>
-            Öğrencinin öğrenme ritmine göre
-            planlanan birebir dersler.
-          </p>
-
-          <p class="payment">
-
-            <strong class="gradient-text">
-              ÖDEME YÖNTEMİ:
-            </strong>
-
-            5.000 TL kesin kayıt sırasında,
-            5.000 TL eğitim sonunda (sonraki ay)
-            olmak üzere 2 taksit şeklinde ödenir.
-
-          </p>
-
-        </div>
-
-        <a
-          class="btn"
-          target="_blank"
-          rel="noopener"
-          href="https://wa.me/905529448155?text=Merhaba%2C%20Birebir%20H%C4%B1zl%C4%B1%20Okuma%20E%C4%9Fitimine%20kay%C4%B1t%20olmak%20istiyorum."
-        >
-          Kayıt İçin Yaz
-        </a>
-
-      </article>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- KAPANIŞ -->
-
-<section class="final">
-  <div class="container">
-
-    <h2 class="reveal">
-
-      Hiçbir öğrenci okuduğunu anlamadan,
-      soru yorumlama becerisi kazanmadan
-
-      <span class="final-highlight-line first-line">
-        bir sonraki sınıfa
-      </span>
-
-      <span class="final-highlight-line">
-        geçmemeli.
-      </span>
-
-    </h2>
-
-    <h2 class="reveal">
-
-      Çocuğunuzun okuma becerilerini geliştirmek için
-
-      <span class="highlight purple-strong">
-        ilk adımı atın.
-      </span>
-
-    </h2>
-
-    <p class="reveal">
-      WhatsApp üzerinden bana ulaşarak kayıt talebinizi
-      iletebilirsiniz. Her öğrencimle ilgilenebilmek için
-      sınırlı kontenjanla çalışıyorum.
-      Mesajınızı ilettikten sonra sizinle en kısa sürede
-      iletişime geçeceğim.
-    </p>
-
-    <div class="final-actions reveal">
-
-      <a
-        class="btn"
-        target="_blank"
-        rel="noopener"
-        href="https://wa.me/905529448155?text=Merhaba%2C%20h%C4%B1zl%C4%B1%20okuma%20e%C4%9Fitimine%20kay%C4%B1t%20olmak%20istiyorum."
-      >
-        Kayıt İçin Yaz
-      </a>
-
-      <a
-        class="btn btn-whatsapp"
-        target="_blank"
-        rel="noopener"
-        href="https://wa.me/905529448155?text=Merhaba%2C%20e%C4%9Fitim%20programlar%C4%B1n%C4%B1z%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
-      >
-        <svg class="whatsapp-icon" aria-hidden="true">
-          <use href="#whatsapp-logo"></use>
-        </svg>
-        WhatsApp'tan Bilgi Al
-      </a>
-
-    </div>
-
-  </div>
-</section>
-
-</main>
-
-<!-- ALT BİLGİ -->
-
-<footer>
-  <div class="container footer-row">
-
-    <div class="footer-brand">
-
-      <img
-        src="IMG_1617.jpg"
-        alt="Yazılı Hazırlık logosu"
-      >
-
-      <span>Yazılı Hazırlık</span>
-
-    </div>
-
-    <div>
-      Halime Kurt · Anlayarak Hızlı Okuma Eğitmeni
-      ve Matematik Öğretmeni
-    </div>
-
-    <a
-      href="https://www.instagram.com/yazili.hazirlik/"
-      target="_blank"
-      rel="noopener"
-    >
-      Instagram
-    </a>
-
-  </div>
-</footer>
-
-<!-- SABİT WHATSAPP BALONCUĞU -->
-
-<a
-  class="floating-wa"
-  target="_blank"
-  rel="noopener"
-  aria-label="WhatsApp'tan bilgi al"
-  title="WhatsApp'tan Bilgi Al"
-  href="https://wa.me/905529448155?text=Merhaba%2C%20h%C4%B1zl%C4%B1%20okuma%20e%C4%9Fitimi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
->
-  <svg aria-hidden="true">
-    <use href="#whatsapp-logo"></use>
-  </svg>
-</a>
-
-<!-- KAYDIRMA ANİMASYONLARI -->
-
 <script>
 (function(){
 
-  const items=document.querySelectorAll(".reveal");
+  /* SON 8 KİŞİ KUTUCUĞU */
 
-  if(!("IntersectionObserver" in window)){
-    items.forEach(function(item){
-      item.classList.add("visible");
-    });
-    return;
+  function createSeatBadge(){
+    const badge=document.createElement("span");
+
+    badge.className="seat-badge";
+
+    badge.innerHTML=
+      '<span class="seat-dot" aria-hidden="true"></span>'+
+      '<span>Son 8 kişi</span>';
+
+    return badge;
   }
 
-  const observer=new IntersectionObserver(function(entries){
+  const explore=document.querySelector(".explore-wrap");
 
-    entries.forEach(function(entry){
+  if(explore){
+    explore.prepend(createSeatBadge());
 
-      if(entry.isIntersecting){
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
+    const arrow=explore.querySelector(".explore-arrow");
+
+    if(arrow){
+      arrow.textContent="";
+    }
+  }
+
+  /* AHO NEDİR METİNLERİ */
+
+  const aho=document.querySelectorAll(".aho-content p");
+
+  if(aho.length===3){
+
+    aho[0].innerHTML=`
+      <strong>Anlayarak hızlı okuma;</strong>
+      okuduğunu
+      <span class="highlight">daha iyi anlamak</span>,
+      <span class="highlight purple">
+        uzun ve yeni nesil soruları daha rahat çözmek
+      </span>,
+      <span class="highlight yellow">
+        sınavlarda potansiyelini ortaya koymak
+      </span>
+      isteyen
+      <span class="highlight">
+        ortaokul öğrencilerine yönelik
+      </span>
+      hazırlanmış bir eğitim programıdır.
+    `;
+
+    aho[1].innerHTML=`
+      <span class="highlight yellow">
+        Çoğu öğrenci okumayı ilkokulda öğrendiği gibi sürdürür
+      </span>:
+      <span class="yellow-underline">
+        Kelimeleri teker teker okuyarak,
+        içinden seslendirerek,
+        satır başına dönüp tekrar okuyarak.
+      </span>
+      Bu alışkanlıklar
+      <span class="highlight yellow">
+        hem hızı hem odağı düşürür
+      </span>
+      ve
+      <span class="highlight yellow">
+        öğrenim ve sınav süreçlerini zorlaştırır
+      </span>.
+    `;
+
+    aho[2].innerHTML=`
+      Birlikte geçireceğimiz canlı derslerimiz boyunca
+      <span class="highlight">
+        doğru okuma teknikleri
+      </span>,
+      <span class="highlight purple">
+        göz ve odaklanma egzersizleri
+      </span>
+      ve
+      <span class="highlight yellow">
+        bağlam temelli soru çözüm çalışmalarıyla
+      </span>
+      çocuğunuzun okuma ve anlama becerisini geliştirmesini,
+      <span class="highlight green">
+        öğrenim hayatını daha verimli geçirmesini sağlayacağız
+      </span>.
+    `;
+  }
+
+  /* VELİ MESAJLARI */
+
+  const groups=document.querySelectorAll(".parent-group");
+
+  const headings=[
+
+    `<span class="highlight purple">
+      Sınavlarda istediği sonuçları alsın
+    </span>,
+    deneme sınavı netleri artsın.`,
+
+    `Okuduğunu daha iyi ve hızlı anlasın,
+    soruları
+    <span class="highlight yellow">
+      daha rahat çözsün
+    </span>.`,
+
+    `Odaklanma becerisi gelişsin,
+    <span class="highlight yellow">
+      sonraki yıllar için algı kapasitesi artsın
+    </span>.`
+
+  ];
+
+  groups.forEach(function(group,index){
+
+    const heading=group.querySelector("h3");
+
+    if(heading && headings[index]){
+      heading.innerHTML=headings[index];
+    }
+
+  });
+
+  /* GÖRSELLERİN DOSYA UZANTISI KONTROLÜ */
+
+  function createImage(filename,alt){
+
+    const img=document.createElement("img");
+
+    img.alt=alt;
+    img.loading="lazy";
+
+    const base=filename.replace(/\.[^.]+$/,"");
+
+    const extensions=[
+      filename,
+      base+".jpg",
+      base+".jpeg",
+      base+".JPG",
+      base+".JPEG"
+    ];
+
+    const candidates=[...new Set(extensions)];
+
+    let index=0;
+
+    img.addEventListener("error",function(){
+
+      index++;
+
+      if(index<candidates.length){
+        img.src=candidates[index];
       }
 
     });
 
-  },{
-    threshold:0.08,
-    rootMargin:"0px 0px -25px 0px"
+    img.src=candidates[0];
+
+    return img;
+  }
+
+  /* ALTI VELİ MESAJI GÖRSELİ */
+
+  const parentImages=[
+    "IMG_2301.jpg",
+    "IMG_2298.jpg",
+    "IMG_2293.jpg",
+    "IMG_2297.jpg",
+    "IMG_2299.jpg",
+    "IMG_2300.jpg"
+  ];
+
+  const frames=document.querySelectorAll(".message-frame");
+
+  frames.forEach(function(frame,index){
+
+    if(parentImages[index]){
+
+      frame.innerHTML="";
+
+      frame.appendChild(
+        createImage(
+          parentImages[index],
+          index%2===0
+            ?"Eğitim öncesi veli mesajı"
+            :"Eğitim sonrası veli mesajı"
+        )
+      );
+
+    }
+
   });
 
-  items.forEach(function(item){
-    observer.observe(item);
-  });
+  /* NASIL SONUÇLAR ALIYORUZ */
+
+  const resultImages=[
+    "IMG_2291.jpg",
+    "IMG_2304.jpg",
+    "IMG_1645.jpg",
+    "IMG_1643.jpg",
+    "copy_57B79F44-DDEC-4CC7-A57A-3F453B5ED086.JPEG",
+    "IMG_1697.jpg",
+    "IMG_1668.jpg"
+  ];
+
+  const results=document.querySelector(".results");
+
+  if(results){
+
+    const cards=results.querySelectorAll(".result-card");
+
+    resultImages.forEach(function(filename,index){
+
+      let card=cards[index];
+
+      if(!card){
+
+        card=document.createElement("div");
+        card.className="result-card reveal";
+
+        results.appendChild(card);
+
+        if("IntersectionObserver" in window){
+
+          const observer=new IntersectionObserver(
+            function(entries){
+
+              entries.forEach(function(entry){
+
+                if(entry.isIntersecting){
+
+                  entry.target.classList.add("visible");
+                  observer.unobserve(entry.target);
+
+                }
+
+              });
+
+            },
+            {
+              threshold:0.08,
+              rootMargin:"0px 0px -25px 0px"
+            }
+          );
+
+          observer.observe(card);
+
+        }else{
+
+          card.classList.add("visible");
+
+        }
+
+      }
+
+      card.innerHTML="";
+
+      card.appendChild(
+        createImage(
+          filename,
+          "Öğrenci deneyimi ve eğitim sonucu "+(index+1)
+        )
+      );
+
+    });
+
+  }
+
+  /* GRUP VE BİREBİR YENİ FİYATLARI */
+
+  function updatePrice(selector,amount){
+
+    const oldPrice=document.querySelector(
+      selector+" .old-price"
+    );
+
+    if(!oldPrice)return;
+
+    const future=document.createElement("div");
+
+    future.className="future-price";
+
+    future.innerHTML=`
+      <span class="date-label highlight yellow">
+        1 Ocak’tan itibaren
+      </span>
+      <span class="new-amount">
+        ${amount}
+      </span>
+    `;
+
+    oldPrice.replaceWith(future);
+
+  }
+
+  updatePrice(".group-program","8.000 TL");
+  updatePrice(".private-program","12.000 TL");
+
+  /* GRUP EĞİTİMİ KAYIT BUTONU VE KONTENJAN */
+
+  const group=document.querySelector(".group-program");
+
+  if(group){
+
+    const button=group.querySelector(".btn");
+
+    if(button){
+
+      const actions=document.createElement("div");
+
+      actions.className="program-actions";
+
+      button.before(actions);
+
+      actions.appendChild(button);
+      actions.appendChild(createSeatBadge());
+
+    }
+
+  }
 
 })();
 </script>
-
-</body>
-</html>
