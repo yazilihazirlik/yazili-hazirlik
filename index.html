@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#168eea">
-<meta name="description" content="5, 6, 7 ve 8. sınıf öğrencileri için online anlayarak hızlı okuma, odaklanma ve paragraf eğitimi.">
+<meta name="description" content="Ortaokul öğrencileri için online anlayarak hızlı okuma, odaklanma ve paragraf eğitimi.">
 <title>Yazılı Hazırlık | Anlayarak Hızlı Okuma</title>
 
 <style>
@@ -18,7 +18,7 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 
 body{
   margin:0;
@@ -276,7 +276,7 @@ nav a:hover{color:var(--blue)}
   background:
     radial-gradient(circle at 83% 12%,#bfeaff 0,transparent 39%),
     linear-gradient(135deg,#fff 8%,#eef9ff 70%,#e9f1ff);
-  padding:92px 0 105px;
+  padding:92px 0 70px;
   overflow:hidden;
 }
 
@@ -291,9 +291,15 @@ nav a:hover{color:var(--blue)}
 .hero h1>span{display:block}
 
 .hero .lead{
-  font-size:21px;
-  max-width:650px;
+  font-size:23px;
+  max-width:680px;
   color:#40536d;
+  line-height:1.75;
+}
+
+.hero .lead strong{
+  color:var(--ink);
+  font-weight:900;
 }
 
 /* EĞİTMEN KARTI */
@@ -368,6 +374,36 @@ nav a:hover{color:var(--blue)}
   padding:12px 15px;
 }
 
+/* PROGRAMI İNCELE OKU */
+
+.explore-wrap{
+  text-align:center;
+  margin-top:45px;
+}
+
+.explore-link{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  color:var(--deep);
+  font-size:17px;
+  font-weight:900;
+}
+
+.explore-arrow{
+  display:block;
+  font-size:35px;
+  line-height:1;
+  color:#168eea;
+  animation:arrowDown 1.7s ease-in-out infinite;
+}
+
+@keyframes arrowDown{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(9px)}
+}
+
 /* BÖLÜM ARKA PLANLARI */
 
 .section-blue{
@@ -388,140 +424,261 @@ nav a:hover{color:var(--blue)}
   );
 }
 
-/* KAZANIM KARTLARI */
+/* AHO NEDİR */
 
-.cards{
+.aho-content{
+  max-width:950px;
+}
+
+.aho-content p{
+  font-size:clamp(18px,2vw,22px);
+  line-height:1.85;
+  margin-bottom:26px;
+}
+
+.aho-content p:last-child{
+  margin-bottom:0;
+}
+
+/* VELİLER NEDEN BU EĞİTİMİ TERCİH EDİYOR */
+
+.parent-groups{
+  display:grid;
+  gap:32px;
+}
+
+.parent-group{
+  padding:32px;
+  border:2px solid #8cc8f5;
+  border-radius:28px;
+  background:linear-gradient(135deg,#fff,#e5f4ff);
+  box-shadow:0 13px 30px rgba(30,91,155,.08);
+  transition:transform .25s,box-shadow .25s;
+}
+
+.parent-group:nth-child(2){
+  background:linear-gradient(135deg,#fff,#f0e6ff);
+  border-color:#c5a6f0;
+}
+
+.parent-group:nth-child(3){
+  background:linear-gradient(135deg,#fffefa,#fff1c8);
+  border-color:#efce72;
+}
+
+.parent-group:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 38px rgba(45,96,164,.13);
+}
+
+.parent-group h3{
+  font-size:clamp(23px,3vw,32px);
+  line-height:1.4;
+  margin-bottom:30px;
+}
+
+.comparison{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);
+  gap:20px;
+  align-items:center;
+}
+
+.message-column{
+  min-width:0;
+}
+
+.message-label{
+  display:inline-block;
+  margin-bottom:12px;
+  padding:7px 17px;
+  border-radius:100px;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.1em;
+  color:var(--deep);
+  background:#e0efff;
+  border:1px solid #a6cafa;
+}
+
+.message-label.after{
+  color:#6942ac;
+  background:#eee3ff;
+  border-color:#c5a6f0;
+}
+
+.message-frame{
+  min-height:190px;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  text-align:center;
+  border:2px dashed #9cb8da;
+  border-radius:20px;
+  background:rgba(255,255,255,.8);
+  color:#64758c;
+}
+
+.message-frame strong{
+  font-size:15px;
+  color:#53647b;
+}
+
+.message-frame span{
+  font-size:14px;
+}
+
+.message-frame img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:14px;
+}
+
+.comparison-arrow{
+  text-align:center;
+  font-size:43px;
+  line-height:1;
+  font-weight:900;
+  color:#168eea;
+  background:linear-gradient(90deg,#168eea,#7844c9,#168eea);
+  background-size:200% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:arrowFlow 2s linear infinite;
+}
+
+@keyframes arrowFlow{
+  0%{
+    background-position:0% 50%;
+    transform:translateX(0);
+  }
+  50%{
+    transform:translateX(5px);
+  }
+  100%{
+    background-position:200% 50%;
+    transform:translateX(0);
+  }
+}
+
+.arrow-mobile{display:none}
+
+/* SÜRECİMİZ NASIL İLERLİYOR */
+
+.steps{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:20px;
 }
 
-.card{
+.step{
+  padding:30px;
   border:2px solid #8cc8f5;
-  border-radius:25px;
-  padding:28px;
+  border-radius:26px;
   box-shadow:0 13px 30px rgba(30,91,155,.08);
   transition:transform .25s,box-shadow .25s;
 }
 
-.card:hover,
-.step:hover,
-.program:hover,
-.suitability-item:hover{
+.step:hover{
   transform:translateY(-4px);
   box-shadow:0 18px 38px rgba(45,96,164,.13);
 }
 
-.benefit{
-  display:flex;
-  gap:16px;
-  align-items:flex-start;
+.step:nth-child(4n+1){
+  background:linear-gradient(135deg,#fff,#e2f3ff);
+  border-color:#7ec3f5;
 }
 
-.benefit:nth-child(3n+1){
-  background:linear-gradient(135deg,#f9fdff,#e3f3ff);
-  border-color:#79bff3;
+.step:nth-child(4n+2){
+  background:linear-gradient(135deg,#fff,#eee3ff);
+  border-color:#c5a4f0;
 }
 
-.benefit:nth-child(3n+2){
-  background:linear-gradient(135deg,#fff,#f0e7ff);
-  border-color:#c5a6f0;
+.step:nth-child(4n+3){
+  background:linear-gradient(135deg,#fff,#fff0c5);
+  border-color:#eacf79;
 }
 
-.benefit:nth-child(3n){
-  background:linear-gradient(135deg,#fffefa,#fff1c8);
-  border-color:#efce72;
-}
-
-.benefit-number{
-  font-size:29px;
-  font-weight:900;
-  color:#087bd4;
-  line-height:1;
-}
-
-.benefit:nth-child(3n+2) .benefit-number{
-  color:#8752cf;
-}
-
-.benefit:nth-child(3n) .benefit-number{
-  color:#ba8714;
-}
-
-.benefit p{
-  font-size:19px;
-  font-weight:700;
-  margin:0;
-}
-
-/* UYGUNLUK KARTLARI */
-
-.suitability-list{
-  display:grid;
-  gap:16px;
-}
-
-.suitability-item{
-  border:2px solid #8dc7f3;
-  border-radius:21px;
-  padding:23px 26px;
-  font-size:19px;
-  font-weight:650;
-  box-shadow:0 9px 25px rgba(32,98,171,.06);
-  transition:transform .25s,box-shadow .25s;
-}
-
-.suitability-item:nth-child(4n+1){
-  background:linear-gradient(110deg,#fff,#e5f4ff);
-  border-color:#82c3f4;
-}
-
-.suitability-item:nth-child(4n+2){
-  background:linear-gradient(110deg,#fff,#f0e6ff);
-  border-color:#c8b1f1;
-}
-
-.suitability-item:nth-child(4n+3){
-  background:linear-gradient(110deg,#fff,#fff2cc);
-  border-color:#efd88f;
-}
-
-.suitability-item:nth-child(4n){
-  background:linear-gradient(110deg,#fff,#e8f4ff);
-  border-color:#82c3f4;
-}
-
-/* SORUNLARI ÇÖZEBİLİR KUTUSU */
-
-.solution-box{
-  margin-top:22px;
-  padding:23px 26px;
-  border:2px solid #9fc5ef;
-  border-radius:21px;
+.step:nth-child(4n){
   background:linear-gradient(
-    110deg,
-    #ffffff,
-    #e9f4ff 60%,
-    #f0e8ff
+    135deg,
+    #fff,
+    #e6f2ff 65%,
+    #eee5ff
   );
-  box-shadow:0 9px 25px rgba(32,98,171,.06);
-  font-size:18px;
-  font-weight:650;
-  transition:transform .25s,box-shadow .25s;
+  border-color:#91b8f3;
 }
 
-.solution-box:hover{
-  transform:translateY(-4px);
-  box-shadow:0 18px 38px rgba(45,96,164,.13);
+.step-label{
+  font-size:13px;
+  letter-spacing:.14em;
+  font-weight:900;
+  color:var(--deep);
+  margin-bottom:8px;
 }
 
-.note{
-  margin-top:24px;
-  padding:23px 26px;
+.step-number{
+  font-size:76px;
+  line-height:1;
+  font-weight:900;
+  color:#2396e6;
+  margin-bottom:20px;
+}
+
+.step:nth-child(4n+2) .step-number{color:#9361d7}
+.step:nth-child(4n+3) .step-number{color:#c49b25}
+.step:nth-child(4n) .step-number{color:#4279d9}
+
+.step h3{
+  margin-bottom:17px;
+  line-height:1.3;
+}
+
+.step p{
+  margin-bottom:18px;
+  line-height:1.8;
+}
+
+.step p:last-child{margin-bottom:0}
+
+/* SONUÇLAR */
+
+.results{
+  display:grid;
+  gap:22px;
+  max-width:790px;
+  margin:35px auto 0;
+}
+
+.results img{
+  display:block;
+  width:100%;
+  height:auto;
   border-radius:20px;
-  background:linear-gradient(110deg,#fff8db,#fff0bf);
-  border:2px solid #efd27e;
-  font-size:16px;
+  border:1px solid #dfe9f5;
+}
+
+.result-card{
+  padding:12px;
+  border:2px solid #a4c9f0;
+  border-radius:26px;
+  background:linear-gradient(135deg,#fff,#edf6ff);
+  box-shadow:0 14px 35px rgba(20,75,140,.09);
+}
+
+.result-card:nth-child(3n+2){
+  background:linear-gradient(135deg,#fff,#f1eaff);
+  border-color:#c9b4ed;
+}
+
+.result-card:nth-child(3n){
+  background:linear-gradient(135deg,#fff,#fff5d9);
+  border-color:#ebd59c;
 }
 
 /* PANEL GÖRSELLERİ */
@@ -540,88 +697,16 @@ nav a:hover{color:var(--blue)}
   margin:35px auto 65px;
 }
 
+.panel-wrap:last-child{
+  margin-bottom:0;
+}
+
 .panel-caption{
   font-size:clamp(24px,3vw,37px);
   font-weight:900;
   line-height:1.65;
   margin:30px 0;
 }
-
-.skills-card{
-  padding:30px;
-  border:2px solid #a5cafa;
-  border-radius:25px;
-  background:linear-gradient(
-    125deg,
-    #e9f5ff,
-    #f2eaff 55%,
-    #fff7da
-  );
-  box-shadow:0 14px 34px rgba(32,98,171,.08);
-}
-
-.skills{
-  font-size:clamp(21px,2.8vw,30px);
-  line-height:1.85;
-  max-width:950px;
-  margin:0;
-}
-
-/* NASIL İLERLİYORUZ */
-
-.steps{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:20px;
-}
-
-.step{
-  padding:30px;
-  border:2px solid #8cc8f5;
-  border-radius:26px;
-  box-shadow:0 13px 30px rgba(30,91,155,.08);
-  transition:transform .25s,box-shadow .25s;
-}
-
-.step:nth-child(1){
-  background:linear-gradient(135deg,#fff,#e2f3ff);
-  border-color:#7ec3f5;
-}
-
-.step:nth-child(2){
-  background:linear-gradient(135deg,#fff,#eee3ff);
-  border-color:#c5a4f0;
-}
-
-.step:nth-child(3){
-  background:linear-gradient(135deg,#fff,#fff0c5);
-  border-color:#eacf79;
-}
-
-.step:nth-child(4){
-  background:linear-gradient(
-    135deg,
-    #fff,
-    #e6f2ff 65%,
-    #eee5ff
-  );
-  border-color:#91b8f3;
-}
-
-.step-number{
-  font-size:76px;
-  line-height:1;
-  font-weight:900;
-  color:#2396e6;
-  margin-bottom:20px;
-}
-
-.step:nth-child(2) .step-number{color:#9361d7}
-.step:nth-child(3) .step-number{color:#c49b25}
-.step:nth-child(4) .step-number{color:#4279d9}
-
-.step h3{margin-bottom:13px}
-.step p{margin-bottom:0}
 
 /* PROGRAM ÖNCESİ TANITIM */
 
@@ -658,17 +743,8 @@ nav a:hover{color:var(--blue)}
   margin:0;
 }
 
-/* TANITIM BAŞLIĞI: TELEFONDA ÜÇ SATIR */
-
 .promo-title-line{
   display:block;
-}
-
-@media(max-width:700px){
-  .promo-box h2{
-    font-size:clamp(25px,6.5vw,36px);
-    line-height:1.25;
-  }
 }
 
 /* EĞİTİM PROGRAMLARI */
@@ -677,8 +753,8 @@ nav a:hover{color:var(--blue)}
 
 .program-grid{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
   align-items:stretch;
 }
 
@@ -692,17 +768,17 @@ nav a:hover{color:var(--blue)}
   transition:transform .25s,box-shadow .25s;
 }
 
-.program:nth-child(1){
-  background:linear-gradient(145deg,#fff,#eaf6ff);
-  border-color:#6cbaf1;
+.program:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 38px rgba(45,96,164,.13);
 }
 
-.program:nth-child(2){
+.program.group-program{
   background:linear-gradient(145deg,#fff,#f1eaff);
   border-color:#b69be8;
 }
 
-.program:nth-child(3){
+.program.private-program{
   background:linear-gradient(145deg,#fff,#fff4d8);
   border-color:#e5c77a;
 }
@@ -721,6 +797,10 @@ nav a:hover{color:var(--blue)}
 }
 
 .price{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
   font-size:39px;
   font-weight:900;
   color:#147fd5;
@@ -728,26 +808,13 @@ nav a:hover{color:var(--blue)}
   margin:13px 0 20px;
 }
 
-/* YENİ FİYAT VE ÜSTÜ ÇİZİLİ ESKİ FİYAT */
-
-.price-row{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-  margin:13px 0 20px;
-}
-
-.price-row .price{
-  margin:0;
-}
-
 .old-price{
-  color:#8a91a0;
-  font-size:23px;
-  font-weight:700;
+  font-size:21px;
+  font-weight:800;
+  color:#8b909f;
   text-decoration:line-through;
   text-decoration-thickness:2px;
+  white-space:nowrap;
 }
 
 .program p{
@@ -765,42 +832,19 @@ nav a:hover{color:var(--blue)}
   font-weight:850;
 }
 
+.payment{
+  margin-top:22px;
+}
+
+.payment strong{
+  font-weight:900;
+}
+
 .program-content{flex:1}
-.program .btn{margin-top:auto;width:100%}
 
-/* SONUÇLAR */
-
-.results{
-  display:grid;
-  gap:22px;
-  max-width:790px;
-  margin:35px auto 0;
-}
-
-.results img{
-  display:block;
+.program .btn{
+  margin-top:auto;
   width:100%;
-  height:auto;
-  border-radius:20px;
-  border:1px solid #dfe9f5;
-}
-
-.result-card{
-  padding:12px;
-  border:2px solid #a4c9f0;
-  border-radius:26px;
-  background:linear-gradient(135deg,#fff,#edf6ff);
-  box-shadow:0 14px 35px rgba(20,75,140,.09);
-}
-
-.result-card:nth-child(3n+2){
-  background:linear-gradient(135deg,#fff,#f1eaff);
-  border-color:#c9b4ed;
-}
-
-.result-card:nth-child(3n){
-  background:linear-gradient(135deg,#fff,#fff5d9);
-  border-color:#ebd59c;
 }
 
 /* KAPANIŞ */
@@ -924,6 +968,9 @@ footer a{color:#a9ddff}
 /* TELEFON */
 
 @media(max-width:700px){
+
+  html{scroll-padding-top:80px}
+
   .container{
     width:min(calc(100% - 30px),1140px);
   }
@@ -944,10 +991,10 @@ footer a{color:#a9ddff}
     padding:11px 13px;
   }
 
-  .hero{padding:65px 0 75px}
+  .hero{padding:65px 0 50px}
   .hero-grid{gap:30px}
   h1{font-size:clamp(40px,10vw,62px)}
-  .hero .lead{font-size:18px}
+  .hero .lead{font-size:20px}
 
   .teacher{
     gap:12px;
@@ -969,17 +1016,59 @@ footer a{color:#a9ddff}
     padding:10px 11px;
   }
 
-  .cards,.steps{grid-template-columns:1fr}
-  .card,.step{padding:23px}
-  .suitability-item{font-size:17px}
-  .solution-box{font-size:17px}
+  .explore-wrap{
+    margin-top:35px;
+  }
+
+  .aho-content p{
+    font-size:18px;
+  }
+
+  .parent-group{
+    padding:22px;
+    border-radius:23px;
+  }
+
+  .comparison{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+
+  .message-frame{
+    min-height:160px;
+    padding:20px;
+  }
+
+  .arrow-desktop{display:none}
+  .arrow-mobile{display:inline}
+
+  .comparison-arrow{
+    animation:arrowDown 1.7s ease-in-out infinite;
+    font-size:37px;
+  }
+
+  .steps{grid-template-columns:1fr}
+  .step{padding:23px}
   .step-number{font-size:65px}
-  .promo-box{padding:30px 20px}
-  .skills-card{padding:22px}
+
+  .promo-box{
+    padding:30px 20px;
+  }
+
+  .promo-box h2{
+    font-size:clamp(25px,6.5vw,36px);
+    line-height:1.25;
+  }
+
   .program{padding:24px}
 
+  .price{
+    font-size:36px;
+    gap:10px;
+  }
+
   .old-price{
-    font-size:21px;
+    font-size:19px;
   }
 
   .floating-wa{
@@ -1018,6 +1107,14 @@ footer a{color:#a9ddff}
   }
 }
 </style>
+
+<noscript>
+  <style>
+    .reveal{opacity:1;transform:none}
+    .highlight{background-size:100% 100%}
+  </style>
+</noscript>
+
 </head>
 
 <body>
@@ -1030,7 +1127,7 @@ footer a{color:#a9ddff}
   aria-hidden="true"
 >
   <symbol id="whatsapp-logo" viewBox="0 0 32 32">
-    <path d="M16 .8A15.1 15.1 0 0 0 2.9 23.5L.8 31.2l7.9-2.1A15.2 15.2 0 1 0 16 .8Zm0 27.6a12.2 12.2 0 0 1-6.2-1.7l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.3 12.3 0 1 1 16 28.4Zm6.8-9.2c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.4 1.4-.2.2-.4.3-.8.1a10 10 0 0 1-3-1.9 11.3 11.3 0 0 1-2.1-2.7c-.2-.4 0-.6.2-.8l.6-.7.4-.6c.1-.2.1-.5 0-.7l-1.2-2.9c-.3-.7-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.2 2.5 3.9 6.1 5.4.9.4 1.6.6 2.2.7.9.3 1.8.2 2.5.2.8-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.6-.5Z"/>
+    <path d="M16 .8A15.1 15.1 0 0 0 2.9 23.5L.8 31.2l7.9-2.1A15.2 15.2 0 1 0 16 .8Zm0 27.6a12.2 12.2 0 0 1-6.2-1.7l-.5-.3-4.6 1.2 1.2-4.5-.3-.5A12.3 12.3 0 1 1 16 28.4Zm6.8-9.2c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.4 1.4-.2.2-.4.3-.8.1a10 10 0 0 1-3-1.9 11.3 11.3 0 0 1-2.1-2.7c-.2-.4 0-.6.2-.8l.6-.7.4-.6c.1-.2.2-.4.1-.6l-1.2-2.9c-.3-.7-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.2 2.5 3.9 6.1 5.4.9.4 1.6.6 2.2.7.9.3 1.8.2 2.5.2.8-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.6-.5Z"/>
   </symbol>
 </svg>
 
@@ -1057,348 +1154,568 @@ footer a{color:#a9ddff}
 <!-- GİRİŞ -->
 
 <section class="hero" id="ust">
-  <div class="container hero-grid">
+  <div class="container">
 
-    <div>
+    <div class="hero-grid">
 
-      <h1 class="reveal">
-        <span>Hızlı okusun.</span>
-        <span>Doğru anlasın.</span>
-        <span>
-          <span class="highlight">Netleri artsın.</span>
-        </span>
-      </h1>
+      <div>
 
-      <p class="lead reveal">
-        5, 6, 7 ve 8. sınıf öğrencileri için
-        <strong>sınav başarısını artıran okuma sistemi.</strong>
-      </p>
-    </div>
+        <h1 class="reveal">
+          <span>Hızlı okusun.</span>
+          <span>Doğru anlasın.</span>
+          <span>
+            <span class="highlight">Netleri artsın.</span>
+          </span>
+        </h1>
 
-    <div class="teacher-area reveal">
+        <p class="lead reveal">
+          Daha az okuma hatası, daha az dikkat dağınıklığı,
+          daha az zorlanma.
+          <strong>
+            Daha iyi anlama, daha doğru yorumlama ve
+            daha verimli bir öğrenme süreci.
+          </strong>
+        </p>
 
-      <div class="teacher-label">
-        Eğitmeniniz
       </div>
 
-      <div class="teacher">
+      <div class="teacher-area reveal">
 
-        <div class="teacher-photo">
-          <img src="IMG_1287.jpg" alt="Halime Kurt">
+        <div class="teacher-label">
+          Eğitmeniniz
         </div>
 
-        <div>
-          <h3>Halime Kurt</h3>
+        <div class="teacher">
 
-          <p>
-            Anlayarak Hızlı Okuma Eğitmeni<br>
-            Eğitim Danışmanı<br>
-            Matematik Öğretmeni
-          </p>
+          <div class="teacher-photo">
+            <img src="IMG_1287.jpg" alt="Halime Kurt">
+          </div>
 
-          <a
-            class="btn btn-whatsapp"
-            target="_blank"
-            rel="noopener"
-            href="https://wa.me/905529448155?text=Merhaba%2C%20h%C4%B1zl%C4%B1%20okuma%20e%C4%9Fitimi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
-          >
-            <svg class="whatsapp-icon" aria-hidden="true">
-              <use href="#whatsapp-logo"></use>
-            </svg>
-            WhatsApp'tan Bilgi Al
+          <div>
+
+            <h3>Halime Kurt</h3>
+
+            <p>
+              Anlayarak Hızlı Okuma Eğitmeni<br>
+              Eğitim Danışmanı<br>
+              Matematik Öğretmeni
+            </p>
+
+            <a
+              class="btn btn-whatsapp"
+              target="_blank"
+              rel="noopener"
+              href="https://wa.me/905529448155?text=Merhaba%2C%20h%C4%B1zl%C4%B1%20okuma%20e%C4%9Fitimine%20kay%C4%B1t%20olmak%20istiyorum."
+            >
+              <svg class="whatsapp-icon" aria-hidden="true">
+                <use href="#whatsapp-logo"></use>
+              </svg>
+              Kayıt İçin Yazın
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="explore-wrap">
+
+          <a class="explore-link" href="#aho">
+            Programı İncele
+            <span class="explore-arrow" aria-hidden="true">↓</span>
           </a>
+
         </div>
 
       </div>
+
     </div>
 
   </div>
 </section>
 
-<!-- KAZANIMLAR -->
+<!-- AHO NEDİR -->
 
-<section id="kazanimlar">
+<section id="aho">
   <div class="container">
 
     <div class="section-intro reveal">
 
-      <h2>
-        Öğrenci Bu Eğitimle
-        <span class="gradient-text">Neler Kazanacak?</span>
+      <h2 class="gradient-heading">
+        AHO Nedir?
       </h2>
 
-      <p>Hedeflediğimiz kazanımlar;</p>
     </div>
 
-    <div class="cards">
+    <div class="aho-content">
 
-      <div class="card benefit reveal">
-        <div class="benefit-number">01</div>
-        <p>
+      <p class="reveal">
+        <strong>Anlayarak hızlı okuma;</strong>
+        okuduğunu daha iyi anlamak, uzun ve yeni nesil soruları
+        daha rahat çözmek, sınavlarda potansiyelini ortaya koymak
+        isteyen
+        <span class="highlight">
+          ortaokul öğrencilerine yönelik
+        </span>
+        hazırlanmış bir eğitim programıdır.
+      </p>
+
+      <p class="reveal">
+        Çoğu öğrenci okumayı ilkokulda öğrendiği gibi sürdürür:
+        kelimeleri teker teker okuyarak, içinden seslendirerek,
+        satır başına dönüp tekrar okuyarak.
+        Bu alışkanlıklar
+        <span class="highlight yellow">
+          hem hızı hem odağı düşürür
+        </span>
+        ve öğrenim-sınav süreçlerini zorlaştırır.
+      </p>
+
+      <p class="reveal">
+        Birlikte geçireceğimiz canlı derslerimiz boyunca
+        <span class="highlight purple">
+          doğru okuma teknikleri, göz ve odaklanma egzersizleri
+        </span>
+        ve soru çözüm çalışmalarıyla çocuğunuzun okuma ve
+        anlama becerisini geliştirmesini, öğrenim hayatını
+        <span class="highlight">
+          daha verimli geçirmesini
+        </span>
+        sağlayacağız.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- VELİLER NEDEN BU EĞİTİMİ TERCİH EDİYOR -->
+
+<section id="kazanimlar" class="section-blue">
+  <div class="container">
+
+    <div class="section-intro reveal">
+
+      <h2 class="gradient-heading">
+        Veliler Neden Bu Eğitimi Tercih Ediyor?
+      </h2>
+
+      <p>
+        Çocuğunuzda beklediğiniz değişimler;
+      </p>
+
+    </div>
+
+    <div class="parent-groups">
+
+      <!-- BİRİNCİ VELİ MESAJI ÇİFTİ -->
+
+      <article class="parent-group reveal">
+
+        <h3>
           Okuduğunu
-          <span class="highlight">daha iyi ve daha hızlı</span>
-          anlamak.
-        </p>
-      </div>
+          <span class="highlight">
+            daha iyi ve hızlı anlasın,
+          </span>
+          soruları daha rahat çözsün.
+        </h3>
 
-      <div class="card benefit reveal">
-        <div class="benefit-number">02</div>
-        <p>
-          Denemelerdeki
-          <span class="highlight yellow">
-            net performansını yükseltmek
-          </span>.
-        </p>
-      </div>
+        <div class="comparison">
 
-      <div class="card benefit reveal">
-        <div class="benefit-number">03</div>
-        <p>
+          <div class="message-column">
+
+            <div class="message-label">
+              BAŞLANGIÇ
+            </div>
+
+            <!-- BİRİNCİ BAŞLANGIÇ FOTOĞRAFI BURAYA -->
+
+            <div class="message-frame">
+              <strong>Veli mesajı görseli</strong>
+              <span>Uzun paragraflarda…</span>
+            </div>
+
+          </div>
+
+          <div class="comparison-arrow" aria-hidden="true">
+            <span class="arrow-desktop">→</span>
+            <span class="arrow-mobile">↓</span>
+          </div>
+
+          <div class="message-column">
+
+            <div class="message-label after">
+              SONUÇ
+            </div>
+
+            <!-- BİRİNCİ SONUÇ FOTOĞRAFI BURAYA -->
+
+            <div class="message-frame">
+              <strong>Sonuç mesajı görseli</strong>
+              <span>Mesela 10 dk'da çözüyordum…</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- İKİNCİ VELİ MESAJI ÇİFTİ -->
+
+      <article class="parent-group reveal">
+
+        <h3>
+          Sınavlardan istediği sonuçları alsın,
           <span class="highlight purple">
-            Dikkat ve odaklanma
+            deneme sınavı netleri artsın.
           </span>
-          becerisini geliştirmek.
-        </p>
-      </div>
+        </h3>
 
-      <div class="card benefit reveal">
-        <div class="benefit-number">04</div>
-        <p>
-          Paragraf çözme tekniklerini öğrenerek
-          <span class="highlight">
-            paragraf netlerini artırmak
-          </span>.
-        </p>
-      </div>
+        <div class="comparison">
 
-      <div class="card benefit reveal">
-        <div class="benefit-number">05</div>
-        <p>
-          Okuma hızını artırmak ve sınavlarda yaşadığı
+          <div class="message-column">
+
+            <div class="message-label">
+              BAŞLANGIÇ
+            </div>
+
+            <!-- İKİNCİ BAŞLANGIÇ FOTOĞRAFI BURAYA -->
+
+            <div class="message-frame">
+              <strong>Veli mesajı görseli</strong>
+              <span>Bağlam temelli soruları…</span>
+            </div>
+
+          </div>
+
+          <div class="comparison-arrow" aria-hidden="true">
+            <span class="arrow-desktop">→</span>
+            <span class="arrow-mobile">↓</span>
+          </div>
+
+          <div class="message-column">
+
+            <div class="message-label after">
+              SONUÇ
+            </div>
+
+            <!-- İKİNCİ SONUÇ FOTOĞRAFI BURAYA -->
+
+            <div class="message-frame">
+              <strong>Sonuç mesajı görseli</strong>
+              <span>Denemelerde sorulardan çekinmiyor…</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- ÜÇÜNCÜ VELİ MESAJI ÇİFTİ -->
+
+      <article class="parent-group reveal">
+
+        <h3>
           <span class="highlight yellow">
-            süre problemini çözmek
-          </span>.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- KİMLER İÇİN UYGUN -->
-
-<section class="section-blue">
-  <div class="container">
-
-    <div class="section-intro reveal">
-      <h2>
-        Anlayarak Hızlı Okuma Eğitimi
-        <span class="gradient-text">
-          Çocuğunuz İçin Uygun mu?
-        </span>
-      </h2>
-    </div>
-
-    <div class="suitability-list">
-
-      <div class="suitability-item reveal">
-        Çocuğunuz deneme sınavlarında
-        <span class="highlight">
-          süre yetiştirmekte zorlanıyorsa,
-        </span>
-      </div>
-
-      <div class="suitability-item reveal">
-        Yanlış yaptığı sorulara tekrar baktığında
-        <span class="highlight yellow">
-          “Bunu biliyordum, çözebilirdim aslında ama sınavda yapamadım.”
-        </span>
-        diyorsa,
-      </div>
-
-      <div class="suitability-item reveal">
-        Uzun ve bağlam temelli soruları çözmeye çekiniyorsa ve
-        anlamak için
-        <span class="highlight purple">
-          birkaç kez okuyorsa,
-        </span>
-      </div>
-
-      <div class="suitability-item reveal">
-        <span class="highlight">
-          Dikkat ve odaklanma problemi
-        </span>
-        yaşıyorsa
-      </div>
-
-    </div>
-
-    <div class="solution-box reveal">
-      Anlayarak Hızlı Okuma Eğitimi,
-      yaşadığı bu sorunları çözebilir.
-    </div>
-
-    <div class="note reveal">
-      Bu eğitim, yeni teknikler öğrenmeye ve düzenli egzersiz yapmaya
-      istekli öğrenciler için uygundur. Hiç egzersiz yapmak istemeyen
-      veya tek derste kesin sonuç bekleyen öğrenciler için uygun değildir.
-    </div>
-
-  </div>
-</section>
-
-<!-- EĞİTİM PANELLERİ -->
-
-<section id="paneller">
-  <div class="container">
-
-    <div class="center reveal">
-      <p class="eyebrow">
-        Öğrencinin gelişimini destekleyen
-      </p>
-
-      <h2>
-        <span class="highlight">Yenilikçi</span>
-        ve
-        <span class="highlight purple">kişiye özel</span>
-        <br>
-        egzersiz paneli
-      </h2>
-    </div>
-
-    <div class="panel-wrap reveal">
-      <img
-        class="panel-image"
-        src="copy_03E0484A-0837-479D-9B86-E41F4DCBB757.JPEG"
-        alt="Halime Kurt'un hazırladığı eğitim paneli"
-        loading="lazy"
-      >
-    </div>
-
-    <div class="center reveal">
-      <p class="panel-caption">
-        <span class="highlight">10.000+ e-kitap,</span><br>
-        <span class="highlight yellow">
-          bağlam temelli soru çalışmaları,
-        </span><br>
-        <span class="highlight purple">
-          zihin haritaları,
-        </span><br>
-        <span class="highlight">
-          dikkat ve odaklanma egzersizleri
-        </span>
-      </p>
-    </div>
-
-    <div class="panel-wrap reveal">
-      <img
-        class="panel-image"
-        src="superead.jpeg"
-        alt="SuperRead eğitim paneli"
-        loading="lazy"
-      >
-    </div>
-
-    <div class="reveal">
-
-      <h2>
-        Hızlı ve Doğru Okumak İçin Gerekli Olan
-        <span class="gradient-text">3 Temel Beceri</span>
-      </h2>
-
-      <div class="skills-card">
-        <p class="skills">
-          <span class="highlight">
-            Göz kaslarını esnetme,
+            Odaklanma becerisi gelişsin,
           </span>
-          <span class="highlight yellow">
-            kelime haznesini artırma
-          </span>
-          ve
-          <span class="highlight purple">
-            soru hakimiyeti
-          </span>
-          kazanma üzerine yaptığımız çalışmalarla
-          <span class="highlight">
-            geleceğin öğrenme modelini
-          </span>
-          çocuğunuz için verimli hale getiriyoruz.
-        </p>
-      </div>
+          sonraki yıllar için algı kapasitesi artsın.
+        </h3>
+
+        <div class="comparison">
+
+          <div class="message-column">
+
+            <div class="message-label">
+              BAŞLANGIÇ
+            </div>
+
+            <!-- ÜÇÜNCÜ BAŞLANGIÇ FOTOĞRAFI BURAYA -->
+
+            <div class="message-frame">
+              <strong>Veli mesajı görseli</strong>
+              <span>Sonraki yıllarda da okuduğunu iyi anlasın…</span>
+            </div>
+
+          </div>
+
+          <div class="comparison-arrow" aria-hidden="true">
+            <span class="arrow-desktop">→</span>
+            <span class="arrow-mobile">↓</span>
+          </div>
+
+          <div class="message-column">
+
+            <div class="message-label after">
+              SONUÇ
+            </div>
+
+            <!-- ÜÇÜNCÜ SONUÇ FOTOĞRAFI BURAYA -->
+
+            <div class="message-frame">
+              <strong>Sonuç mesajı görseli</strong>
+              <span>Diğer derslere de çok…</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
 
     </div>
 
   </div>
 </section>
 
-<!-- NASIL İLERLİYORUZ -->
+<!-- SÜRECİMİZ NASIL İLERLİYOR -->
 
 <section id="surec" class="section-blue">
   <div class="container">
 
     <div class="section-intro reveal">
+
       <h2 class="gradient-heading">
-        Nasıl İlerliyoruz?
+        Sürecimiz Nasıl İlerliyor?
       </h2>
+
     </div>
 
     <div class="steps">
 
+      <!-- ADIM 1 -->
+
       <div class="step reveal">
+
+        <div class="step-label">ADIM</div>
         <div class="step-number">01</div>
 
-        <h3>Ölçüm Testi</h3>
+        <h3>
+          Tanışma ve ihtiyaçların belirlenmesi
+        </h3>
 
         <p>
-          Başlangıç
-          <span class="highlight">okuma hızını</span>
-          ve
-          <span class="highlight yellow">anlama oranını</span>
-          belirliyorum ve son dersimizde de bu ölçümü yapıyorum.
+          Eğitim hakkında bilgi almak için bana ulaştığınızda
+          size web sitemizi iletiyorum. Eğitim sürecimiz
+          hakkında bilgi sahibi oluyorsunuz.
+          Çocuğunuzda
+          <span class="highlight">
+            geliştirmek istediğiniz yönleri,
+          </span>
+          varsa üzerinde durmak istediğiniz konuları not alıyorum.
         </p>
+
       </div>
 
+      <!-- ADIM 2 -->
+
       <div class="step reveal">
+
+        <div class="step-label">ADIM</div>
         <div class="step-number">02</div>
 
-        <h3>Egzersizler</h3>
+        <h3>
+          Eğitim programının seçilmesi
+        </h3>
 
         <p>
-          Birlikte
-          <span class="highlight purple">göz egzersizleri</span>
-          ve
-          <span class="highlight">odaklanma çalışmaları</span>
-          yapıyoruz. Öğrencinin okuma tekniklerini deneyimlemesini
-          ve anlama becerisini geliştirmesini sağlıyorum.
+          Eğitimin size uygun olduğunu düşünürseniz
+          <span class="highlight purple">
+            birebir ve grup eğitim seçeneklerimizi,
+          </span>
+          ders gün ve saatlerini, ödeme yöntemlerini inceleyerek
+          size en uygun programı belirliyorsunuz.
         </p>
+
       </div>
 
+      <!-- ADIM 3 -->
+
       <div class="step reveal">
+
+        <div class="step-label">ADIM</div>
         <div class="step-number">03</div>
 
-        <h3>Paragraf – Maarif Model Soru Çalışmaları</h3>
+        <h3>
+          Kesin kayıt ve ön hazırlık
+        </h3>
 
         <p>
-          Denemelerde
-          <span class="highlight yellow">net artışı</span>
-          sağlamaları için paragraf ve
-          <span class="highlight purple">tüm dersler</span>
-          adına soru çözüm tekniklerini öğretiyorum.
+          Kayıt dönemi içerisinde öğrenci ve veli bilgileriyle
+          kesin kaydımızı gerçekleştiriyoruz, ardından size
+          derslerimizde kullanacağımız
+          <span class="highlight yellow">
+            SuperRead uygulama kitapçığımızı
+          </span>
+          PDF formatında iletiyorum.
         </p>
+
+        <p>
+          WhatsApp üzerinden iletişim halinde kalıyoruz,
+          öğrencinin Zoom uygulaması üzerinden derslere
+          nasıl katılacağı ve gerekli hazırlıklar konusunda
+          sizi bilgilendiriyorum.
+        </p>
+
       </div>
+
+      <!-- ADIM 4 -->
 
       <div class="step reveal">
+
+        <div class="step-label">ADIM</div>
         <div class="step-number">04</div>
 
-        <h3>Ödevlendirme</h3>
+        <h3>
+          İlk ders ve başlangıç ölçümleri
+        </h3>
 
         <p>
-          Derslerimizin ardından
-          <span class="highlight">SuperRead eğitim paneli</span>
-          üzerinden
-          <span class="highlight purple">3 haftalık</span>
-          ödevlendirme yapıp takibini yapıyorum.
+          İlk canlı dersimizde öğrencimizin mevcut
+          <span class="highlight">
+            okuma hızını
+          </span>
+          ve
+          <span class="highlight yellow">
+            anlama oranını
+          </span>
+          belirliyorum.
+          Okumaya dair öğrenmemiz gereken ilk bilgilerle
+          devam ediyoruz, ardından kendisine özel
+          egzersiz panelini tanıtıyorum.
         </p>
+
+      </div>
+
+      <!-- ADIM 5 -->
+
+      <div class="step reveal">
+
+        <div class="step-label">ADIM</div>
+        <div class="step-number">05</div>
+
+        <h3>
+          Canlı dersler ve düzenli egzersizler
+        </h3>
+
+        <p>
+          Zoom üzerinden gerçekleştirdiğimiz canlı derslerde
+          <span class="highlight">
+            göz egzersizleri, okuma teknikleri,
+          </span>
+          zihin haritaları, odaklanma ve kelime haznesini
+          geliştirme çalışmaları yapıyoruz.
+        </p>
+
+        <p>
+          Hem kendi egzersiz panelimiz hem de
+          <span class="highlight purple">
+            SuperRead sistemi
+          </span>
+          üzerinden düzenli egzersiz ödevleri veriyorum,
+          öğrencimizin çalışmalarını sistem üzerinden
+          takip ediyorum.
+        </p>
+
+        <p>
+          Derslerimizde okuma ve anlama becerilerimizi
+          geliştirirken öğrendiğimiz teknikleri
+          <span class="highlight yellow">
+            paragraf ve Maarif Modeli'ne uygun bağlam
+            temelli soru çözümlerinde
+          </span>
+          uyguluyoruz.
+        </p>
+
+      </div>
+
+      <!-- ADIM 6 -->
+
+      <div class="step reveal">
+
+        <div class="step-label">ADIM</div>
+        <div class="step-number">06</div>
+
+        <h3>
+          Gelişim takibi ve veli bilgilendirmesi
+        </h3>
+
+        <p>
+          Eğitim boyunca öğrencimin gelişimi hakkında
+          sizi bilgilendiriyorum.
+          <span class="highlight purple">
+            İlerleme kaydettiği becerileri,
+          </span>
+          geliştirmeye devam etmemiz gereken alanları
+          ve egzersiz sürecini sizinle paylaşıyorum.
+        </p>
+
+        <p>
+          Böylece çocuğunuzun eğitim sürecine
+          yakından eşlik edebiliyorsunuz.
+        </p>
+
+      </div>
+
+      <!-- ADIM 7 -->
+
+      <div class="step reveal">
+
+        <div class="step-label">ADIM</div>
+        <div class="step-number">07</div>
+
+        <h3>
+          Son ölçümler ve gelişim sonuçları
+        </h3>
+
+        <p>
+          Son dersimizde okuma hızı ve anlama oranı
+          ölçümlerimizi yeniden yapıyoruz.
+          Başlangıçtaki ölçümlerimizle son ölçümlerimizi
+          karşılaştırarak öğrencimizdeki gelişimi
+          <span class="highlight yellow">
+            somut verilerle değerlendiriyoruz.
+          </span>
+        </p>
+
+      </div>
+
+      <!-- ADIM 8 -->
+
+      <div class="step reveal">
+
+        <div class="step-label">ADIM</div>
+        <div class="step-number">08</div>
+
+        <h3>
+          Eğitim sonrası gelişim
+        </h3>
+
+        <p>
+          Derslerimizin tamamlanması, gelişim sürecimizin
+          sona erdiği anlamına gelmiyor.
+        </p>
+
+        <p>
+          Öğrencimiz
+          <span class="highlight purple">
+            1 yıllık SuperRead üyeliği
+          </span>
+          sayesinde egzersizlerine devam edebiliyor ve
+          eğitim boyunca öğrendiği teknikleri pekiştirebiliyor.
+        </p>
+
+        <p>
+          Çünkü hedefimiz yalnızca birkaç haftalık bir
+          gelişim değil, öğrencimizin
+          <span class="highlight">
+            tüm öğrenim hayatı boyunca kullanabileceği
+            okuma ve anlama becerileri
+          </span>
+          kazanması.
+        </p>
+
       </div>
 
     </div>
@@ -1406,242 +1723,7 @@ footer a{color:#a9ddff}
   </div>
 </section>
 
-<!-- PROGRAM ÖNCESİ TANITIM -->
-
-<section class="program-promo">
-  <div class="container">
-
-    <div class="promo-box reveal">
-
-      <h2>
-        <span class="promo-title-line gradient-text">
-          Hızlı Okuma Eğitimi ve
-        </span>
-        <span class="promo-title-line gradient-text">
-          1 Yıllık SuperRead Üyeliği
-        </span>
-        <span class="promo-title-line">
-          Bir Arada
-        </span>
-      </h2>
-
-      <p>
-        Çocuğunuzun
-        <span class="highlight">
-          öğrenme sürecine yatırım
-        </span>
-        yaparken yılın son kayıt dönemine özel
-        <span class="highlight yellow">
-          avantajlı
-        </span>
-        fiyatlardan yararlanın.
-      </p>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- EĞİTİM PROGRAMLARI -->
-
-<section id="programlar" class="programs-section">
-  <div class="container">
-
-    <div class="section-intro reveal">
-
-      <h2 class="gradient-heading">
-        Eğitim Programlarımız
-      </h2>
-
-      <p class="muted">
-        Çocuğunuzun ihtiyacına ve öğrenme ritmine uygun
-        programı keşfedin. Tüm eğitimler online olarak gerçekleştirilir.
-      </p>
-
-    </div>
-
-    <div class="program-grid">
-
-      <!-- HIZLI OKUMA ATÖLYESİ -->
-
-      <article class="program reveal">
-
-        <div class="program-content">
-
-          <div class="program-label">İLK ADIM</div>
-
-          <h3>Hızlı Okuma Atölyesi</h3>
-
-          <div class="price">1.500 TL</div>
-
-          <p class="details">
-            4 ders saati · 2 oturum · Online Atölye Grubu
-          </p>
-
-          <p>
-            <strong>5–6. sınıflar:</strong>
-            23 ve 26 Kasım 2026, 20.00–21.30.
-          </p>
-
-          <p>
-            <strong>7–8. sınıflar:</strong>
-            24 ve 27 Kasım 2026, 20.00–21.30.
-          </p>
-
-          <p>
-            Başlangıç ve sonuç okuma değerlendirmeleri,
-            tanıtıcı teknikler,
-            <strong>2 haftalık interaktif egzersiz erişimi,</strong>
-            WhatsApp ödev takibi ve veli geri bildirimi.
-          </p>
-
-          <p>
-            <strong>Hızlı Okuma Atölyesinde</strong>
-            ilk gelişim adımlarını kazanıyor,
-            <strong>Aralık Hızlı Okuma Grubunda</strong>
-            ise bu becerileri kapsamlı şekilde geliştiriyoruz.
-          </p>
-
-          <p class="purple-detail">
-            SuperRead üyeliği dahil değildir.
-          </p>
-
-        </div>
-
-        <a
-          class="btn"
-          target="_blank"
-          rel="noopener"
-          href="https://docs.google.com/forms/d/e/1FAIpQLSde04IktO_30EtR0YiftRv-5Ut0KZnp7Wbp1k7kHRcJJhq29w/viewform?usp=header"
-        >
-          Kayıt Ol
-        </a>
-
-      </article>
-
-      <!-- ARALIK HIZLI OKUMA GRUBU -->
-
-      <article class="program reveal">
-
-        <div class="program-content">
-
-          <div class="program-label">
-            KAPSAMLI GRUP PROGRAMI
-          </div>
-
-          <h3>Aralık Hızlı Okuma Grubu</h3>
-
-          <div class="price-row">
-            <div class="price">6.000 TL</div>
-            <span class="old-price">8.500 TL</span>
-          </div>
-
-          <p class="details">
-            12 ders saati · En fazla 5 kişilik gruplar
-          </p>
-
-          <p>
-            <strong>7–8. sınıflar:</strong>
-            5 Aralık – 9 Ocak 2026
-            (Haftada 2 ders)
-            Cumartesi 17.00-18.30
-          </p>
-
-          <p>
-            <strong>5–6. sınıflar:</strong>
-            5 Aralık - 9 Ocak 2026
-            (Haftada 2 ders) 
-             Cumartesi 14.00-15.30
-          </p>
-
-          <p>
-            1 yıllık SuperRead üyeliği,
-            interaktif egzersiz modülü,
-            paragraf teknikleri ve uygulama,
-            <strong>PDF uygulama kitapçığı,</strong>
-            değerlendirmeler,
-            WhatsApp ödev takibi ve veli bilgilendirmeleri.
-<br><br>
-            <strong>ÖDEME YÖNTEMİ : </strong>3.000 tl kesin kayıt sırasında, 3.000 tl eğitim sonunda (sonraki ay) olmak üzere 2 taksit şeklinde ödeniyor.
-          </p>
-
-        </div>
-
-        <a
-          class="btn"
-          target="_blank"
-          rel="noopener"
-          href="https://docs.google.com/forms/d/e/1FAIpQLSde04IktO_30EtR0YiftRv-5Ut0KZnp7Wbp1k7kHRcJJhq29w/viewform?usp=header"
-        >
-          Kayıt Ol
-        </a>
-
-      </article>
-
-      <!-- BİREBİR HIZLI OKUMA EĞİTİMİ -->
-
-      <article class="program reveal">
-
-        <div class="program-content">
-
-          <div class="program-label">
-            ÖĞRENCİYE ÖZEL
-          </div>
-
-          <h3>Birebir Hızlı Okuma Eğitimi</h3>
-
-          <div class="price-row">
-            <div class="price">10.000 TL</div>
-            <span class="old-price">15.500 TL</span>
-          </div>
-
-          <p class="details">
-            12 ders saati · Birebir Online Özel Ders
-          </p>
-
-          <p>
-            12 ders saati ile birebir hızlı okuma.
-          </p>
-
-          <p>
-            Birebir dersler için size uygun
-            kişiselleştirilmiş takvim.
-          </p>
-
-          <p>
-            1 yıllık SuperRead üyeliği,
-            interaktif modül,
-            okuma değerlendirmeleri,
-            <strong>PDF uygulama kitapçığı</strong>
-            ve bireysel veli bilgilendirmeleri.
-          </p>
-
-          <p>
-            Öğrencinin öğrenme ritmine göre
-            planlanan birebir dersler.
-<br><br>
-<STRONG>ÖDEME YÖNTEMİ : </STRONG>5.000 tl kesin kayıt sırasında, 5.000 tl eğitim sonunda (sonraki ay) olmak üzere 2 taksit şeklinde ödeniyor.           
-          </p>
-
-        </div>
-
-        <a
-          class="btn"
-          target="_blank"
-          rel="noopener"
-          href="https://docs.google.com/forms/d/e/1FAIpQLSde04IktO_30EtR0YiftRv-5Ut0KZnp7Wbp1k7kHRcJJhq29w/viewform?usp=header"
-        >
-          Kayıt Ol
-        </a>
-
-      </article>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- SONUÇLAR -->
+<!-- ÖĞRENCİ DENEYİMLERİ VE SONUÇLAR -->
 
 <section id="sonuclar" class="section-soft">
   <div class="container">
@@ -1649,7 +1731,7 @@ footer a{color:#a9ddff}
     <div class="center reveal">
 
       <div class="eyebrow">
-        Öğrenci deneyimleri
+        Öğrenci Deneyimleri
       </div>
 
       <h2 class="gradient-heading">
@@ -1713,12 +1795,280 @@ footer a{color:#a9ddff}
   </div>
 </section>
 
+<!-- EĞİTİM PANELLERİ -->
+
+<section id="paneller">
+  <div class="container">
+
+    <div class="center reveal">
+
+      <p class="eyebrow">
+        Öğrencinin gelişimini destekleyen
+      </p>
+
+      <h2>
+        <span class="highlight">Yenilikçi</span>
+        ve
+        <span class="highlight purple">kişiye özel</span>
+        <br>
+        egzersiz paneli
+      </h2>
+
+    </div>
+
+    <div class="panel-wrap reveal">
+
+      <img
+        class="panel-image"
+        src="copy_03E0484A-0837-479D-9B86-E41F4DCBB757.JPEG"
+        alt="Halime Kurt'un hazırladığı eğitim paneli"
+        loading="lazy"
+      >
+
+    </div>
+
+    <div class="center reveal">
+
+      <p class="panel-caption">
+
+        <span class="highlight">
+          10.000+ e-kitap,
+        </span><br>
+
+        <span class="highlight yellow">
+          bağlam temelli soru çalışmaları,
+        </span><br>
+
+        <span class="highlight purple">
+          zihin haritaları,
+        </span><br>
+
+        <span class="highlight">
+          dikkat ve odaklanma çalışmaları
+        </span>
+
+      </p>
+
+    </div>
+
+    <div class="panel-wrap reveal">
+
+      <img
+        class="panel-image"
+        src="superead.jpeg"
+        alt="SuperRead eğitim paneli"
+        loading="lazy"
+      >
+
+    </div>
+
+  </div>
+</section>
+
+<!-- PROGRAM ÖNCESİ TANITIM -->
+
+<section class="program-promo">
+  <div class="container">
+
+    <div class="promo-box reveal">
+
+      <h2>
+
+        <span class="promo-title-line gradient-text">
+          Hızlı Okuma Eğitimi ve
+        </span>
+
+        <span class="promo-title-line gradient-text">
+          1 Yıllık SuperRead Üyeliği
+        </span>
+
+        <span class="promo-title-line">
+          Bir Arada
+        </span>
+
+      </h2>
+
+      <p>
+        Çocuğunuzun
+        <span class="highlight">
+          öğrenme sürecine yatırım
+        </span>
+        yaparken yılın son kayıt dönemine özel
+        <span class="highlight yellow">
+          avantajlı
+        </span>
+        fiyatlardan yararlanın.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- EĞİTİM PROGRAMLARI -->
+
+<section id="programlar" class="programs-section">
+  <div class="container">
+
+    <div class="section-intro reveal">
+
+      <h2 class="gradient-heading">
+        Eğitim Programlarımız
+      </h2>
+
+      <p class="muted">
+        Çocuğunuzun ihtiyacına ve öğrenme ritmine uygun
+        programı keşfedin. Tüm eğitimler online olarak
+        gerçekleştirilir.
+      </p>
+
+    </div>
+
+    <div class="program-grid">
+
+      <!-- ARALIK HIZLI OKUMA GRUBU -->
+
+      <article class="program group-program reveal">
+
+        <div class="program-content">
+
+          <div class="program-label">
+            KAPSAMLI GRUP PROGRAMI
+          </div>
+
+          <h3>Aralık Hızlı Okuma Grubu</h3>
+
+          <div class="price">
+            <span>6.000 TL</span>
+            <del class="old-price">8.500 TL</del>
+          </div>
+
+          <p class="details">
+            12 ders saati · En fazla 5 kişilik gruplar
+          </p>
+
+          <p>
+            <strong>Son Grup:</strong>
+            5 Aralık 2026 – 9 Ocak 2027
+            (Haftada 2 ders)
+            <br>
+            Cumartesi 14.00–15.30 / 17.00–18.30
+          </p>
+
+          <p>
+            1 yıllık SuperRead üyeliği,
+            interaktif egzersiz modülü,
+            paragraf teknikleri ve uygulama,
+            <strong>PDF uygulama kitapçığı,</strong>
+            değerlendirmeler,
+            WhatsApp ödev takibi ve veli bilgilendirmeleri.
+          </p>
+
+          <p class="payment">
+
+            <strong class="gradient-text">
+              ÖDEME YÖNTEMİ:
+            </strong>
+
+            3.000 TL kesin kayıt sırasında,
+            3.000 TL eğitim sonunda (sonraki ay)
+            olmak üzere 2 taksit şeklinde ödenir.
+
+          </p>
+
+        </div>
+
+        <a
+          class="btn"
+          target="_blank"
+          rel="noopener"
+          href="https://wa.me/905529448155?text=Merhaba%2C%20Aral%C4%B1k%20H%C4%B1zl%C4%B1%20Okuma%20Grubuna%20kay%C4%B1t%20olmak%20istiyorum."
+        >
+          Kayıt İçin Yazın
+        </a>
+
+      </article>
+
+      <!-- BİREBİR HIZLI OKUMA EĞİTİMİ -->
+
+      <article class="program private-program reveal">
+
+        <div class="program-content">
+
+          <div class="program-label">
+            ÖĞRENCİYE ÖZEL
+          </div>
+
+          <h3>Birebir Hızlı Okuma Eğitimi</h3>
+
+          <div class="price">
+            <span>10.000 TL</span>
+            <del class="old-price">15.500 TL</del>
+          </div>
+
+          <p class="details">
+            12 ders saati · Birebir Online Özel Ders
+          </p>
+
+          <p>
+            12 ders saati ile birebir hızlı okuma.
+          </p>
+
+          <p>
+            Birebir dersler için size uygun
+            kişiselleştirilmiş takvim.
+          </p>
+
+          <p>
+            1 yıllık SuperRead üyeliği,
+            interaktif modül,
+            okuma değerlendirmeleri,
+            <strong>PDF uygulama kitapçığı</strong>
+            ve bireysel veli bilgilendirmeleri.
+          </p>
+
+          <p>
+            Öğrencinin öğrenme ritmine göre
+            planlanan birebir dersler.
+          </p>
+
+          <p class="payment">
+
+            <strong class="gradient-text">
+              ÖDEME YÖNTEMİ:
+            </strong>
+
+            5.000 TL kesin kayıt sırasında,
+            5.000 TL eğitim sonunda (sonraki ay)
+            olmak üzere 2 taksit şeklinde ödenir.
+
+          </p>
+
+        </div>
+
+        <a
+          class="btn"
+          target="_blank"
+          rel="noopener"
+          href="https://wa.me/905529448155?text=Merhaba%2C%20Birebir%20H%C4%B1zl%C4%B1%20Okuma%20E%C4%9Fitimine%20kay%C4%B1t%20olmak%20istiyorum."
+        >
+          Kayıt İçin Yazın
+        </a>
+
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
 <!-- KAPANIŞ -->
 
 <section class="final">
   <div class="container">
 
     <h2 class="reveal">
+
       Hiçbir öğrenci okuduğunu anlamadan,
       soru yorumlama becerisi kazanmadan
 
@@ -1729,20 +2079,25 @@ footer a{color:#a9ddff}
       <span class="final-highlight-line">
         geçmemeli.
       </span>
+
     </h2>
 
     <h2 class="reveal">
+
       Çocuğunuzun okuma becerilerini geliştirmek için
+
       <span class="highlight purple-strong">
         ilk adımı atın.
       </span>
+
     </h2>
 
     <p class="reveal">
-      Formu doldurarak ön kayıt talebinizi iletebilirsiniz.
-      Her öğrencimle ilgilenebilmek için sınırlı kontenjanla
-      çalışıyorum. Başvurunuzu ilettikten sonra sizinle
-      en kısa sürede iletişime geçeceğim.
+      WhatsApp üzerinden bana ulaşarak kayıt talebinizi
+      iletebilirsiniz. Her öğrencimle ilgilenebilmek için
+      sınırlı kontenjanla çalışıyorum.
+      Mesajınızı ilettikten sonra sizinle en kısa sürede
+      iletişime geçeceğim.
     </p>
 
     <div class="final-actions reveal">
@@ -1751,9 +2106,9 @@ footer a{color:#a9ddff}
         class="btn"
         target="_blank"
         rel="noopener"
-        href="https://docs.google.com/forms/d/e/1FAIpQLSde04IktO_30EtR0YiftRv-5Ut0KZnp7Wbp1k7kHRcJJhq29w/viewform?usp=header"
+        href="https://wa.me/905529448155?text=Merhaba%2C%20h%C4%B1zl%C4%B1%20okuma%20e%C4%9Fitimine%20kay%C4%B1t%20olmak%20istiyorum."
       >
-        Kayıt Ol
+        Kayıt İçin Yazın
       </a>
 
       <a
@@ -1781,8 +2136,14 @@ footer a{color:#a9ddff}
   <div class="container footer-row">
 
     <div class="footer-brand">
-      <img src="IMG_1617.jpg" alt="Yazılı Hazırlık logosu">
+
+      <img
+        src="IMG_1617.jpg"
+        alt="Yazılı Hazırlık logosu"
+      >
+
       <span>Yazılı Hazırlık</span>
+
     </div>
 
     <div>
@@ -1820,6 +2181,7 @@ footer a{color:#a9ddff}
 
 <script>
 (function(){
+
   const items=document.querySelectorAll(".reveal");
 
   if(!("IntersectionObserver" in window)){
@@ -1830,12 +2192,16 @@ footer a{color:#a9ddff}
   }
 
   const observer=new IntersectionObserver(function(entries){
+
     entries.forEach(function(entry){
+
       if(entry.isIntersecting){
         entry.target.classList.add("visible");
         observer.unobserve(entry.target);
       }
+
     });
+
   },{
     threshold:0.08,
     rootMargin:"0px 0px -25px 0px"
@@ -1844,6 +2210,7 @@ footer a{color:#a9ddff}
   items.forEach(function(item){
     observer.observe(item);
   });
+
 })();
 </script>
 
